@@ -1,5 +1,5 @@
 import { css } from '@styled-system/css'
-import PlaybackButton from '@/components/parts/buttons/PlaybackButton'
+import PlaybackButton from '@/components/composites/PlaybackButton'
 
 const Control = () => (
   <div className={styles.root}>
