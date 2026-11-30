@@ -1,7 +1,5 @@
-import AppTemplate from '@/components/templates/AppTemplate'
+import AppTemplate from '@/components/templates/AppTemplate';
 
-const App = () => (
-  <AppTemplate />
-)
+const App = () => <AppTemplate />;
 
-export default App
+export default App;

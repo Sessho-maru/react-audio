@@ -1,11 +1,11 @@
-import { css } from '@styled-system/css'
-import PlaybackButton from '@/components/composites/PlaybackButton'
+import { css } from '@styled-system/css';
+import PlaybackButton from '@/components/composites/PlaybackButton';
 
 const Control = () => (
   <div className={styles.root}>
     <PlaybackButton />
   </div>
-)
+);
 
 const styles = {
   root: css({
@@ -16,6 +16,6 @@ const styles = {
     alignItems: 'center',
     height: 'full',
   }),
-}
+};
 
-export default Control
+export default Control;

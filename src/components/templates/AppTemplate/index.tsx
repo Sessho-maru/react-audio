@@ -1,23 +1,23 @@
-import { css } from '@styled-system/css'
-import Aside from '@/components/blocks/Aside'
-import Control from '@/components/blocks/Control'
-import Contents from '@/components/blocks/Contents'
+import { css } from '@styled-system/css';
+import Aside from '@/components/blocks/Aside';
+import Control from '@/components/blocks/Control';
+import Contents from '@/components/blocks/Contents';
 
 const AppTemplate = () => {
   return (
     <div className={styles.root}>
-      <aside aria-label="aside menu" className={styles.aside}>
+      <aside aria-label='aside menu' className={styles.aside}>
         <Aside />
       </aside>
-      <section aria-label="playback controller" className={styles.control}>
+      <section aria-label='playback controller' className={styles.control}>
         <Control />
       </section>
       <main className={styles.contents}>
         <Contents />
       </main>
     </div>
-  )
-}
+  );
+};
 
 const styles = {
   root: css({
@@ -55,6 +55,6 @@ const styles = {
     minWidth: '0',
     minHeight: '0',
   }),
-}
+};
 
-export default AppTemplate
+export default AppTemplate;

@@ -1,19 +1,19 @@
-import { token } from '@styled-system/tokens'
-import { css, cva, cx } from '@styled-system/css'
-import type { ComponentPropsWithRef, ReactNode } from 'react'
-import type { SystemStyleObject } from '@styled-system/types'
+import { token } from '@styled-system/tokens';
+import { css, cva, cx } from '@styled-system/css';
+import type { ComponentPropsWithRef, ReactNode } from 'react';
+import type { SystemStyleObject } from '@styled-system/types';
 
-type Size = 'lg' | 'md' | 'sm'
-type Priority = 'first' | 'second' | 'third'
-type Shape = 'circle' | 'rect'
+type Size = 'lg' | 'md' | 'sm';
+type Priority = 'first' | 'second' | 'third';
+type Shape = 'circle' | 'rect';
 
 export type ButtonProps = ComponentPropsWithRef<'button'> & {
-  size?: Size
-  priority?: Priority
-  shape?: Shape
-  icon?: (props: { className: string, viewBox: string; fill: string; }) => ReactNode
-  css?: SystemStyleObject
-}
+  size?: Size;
+  priority?: Priority;
+  shape?: Shape;
+  icon?: (props: { className: string; viewBox: string; fill: string }) => ReactNode;
+  css?: SystemStyleObject;
+};
 
 const Button = ({
   size = 'md',
@@ -31,10 +31,14 @@ const Button = ({
     type={type}
     className={cx(css(styles.root({ size, priority, shape }), cssProp), className)}
   >
-    {icon?.({ className: css(styles.icon({ size })), viewBox: '0 0 24 24', fill: token.var('colors.app.icon') })}
+    {icon?.({
+      className: css(styles.icon({ size })),
+      viewBox: '0 0 24 24',
+      fill: token.var('colors.app.icon'),
+    })}
     {children}
   </button>
-)
+);
 
 const styles = {
   root: cva({
@@ -82,8 +86,7 @@ const styles = {
         second: {
           backgroundColor: 'app.secondary',
         },
-        third: {
-        },
+        third: {},
       },
       shape: {
         circle: {
@@ -119,6 +122,6 @@ const styles = {
       },
     },
   }).raw,
-}
+};
 
-export default Button
+export default Button;

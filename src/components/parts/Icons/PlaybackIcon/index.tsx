@@ -1,16 +1,13 @@
-import type { ComponentPropsWithoutRef } from 'react'
+import type { ComponentPropsWithoutRef } from 'react';
 
 type Props = {
   className: string;
-} & Omit<ComponentPropsWithoutRef<'svg'>, 'width' | 'height' | 'color'>
+} & Omit<ComponentPropsWithoutRef<'svg'>, 'width' | 'height' | 'color'>;
 
-const PlaybackIcon = ({className, ...props }: Props) => (
-  <svg
-    className={className}
-    {...props}
-  >
-    <path d="M8 5v14l11-7z" />
+const PlaybackIcon = ({ className, ...props }: Props) => (
+  <svg className={className} {...props}>
+    <path d='M8 5v14l11-7z' />
   </svg>
-)
+);
 
-export default PlaybackIcon
+export default PlaybackIcon;

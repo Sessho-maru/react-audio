@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { AudioCueContext, type Cue } from './context';
 import { parseBlob, type IAudioMetadata } from 'music-metadata';
 
 export const AudioCueProvider = ({ children }: { children: ReactNode }) => {
-  const [currentCue, setCurrentCue]  = useState<Cue>({ now: 0, next: 0 });
+  const [currentCue, setCurrentCue] = useState<Cue>({ now: 0, next: 0 });
   const [isNowPlaying, setIsNowPlaying] = useState<boolean>(false);
   const [isShuffle, setIsShuffle] = useState<boolean>(false);
   const [isRepeat, setIsRepeat] = useState<boolean>(false);
@@ -18,8 +18,8 @@ export const AudioCueProvider = ({ children }: { children: ReactNode }) => {
   useEffect(() => {
     return () => {
       clearTimeout(timeoutRef.current);
-    }
-  }, [])
+    };
+  }, []);
 
   useEffect(() => {
     if (currentCue && isNowPlaying) {
@@ -39,33 +39,34 @@ export const AudioCueProvider = ({ children }: { children: ReactNode }) => {
     await new Promise<void>((resolve) => setTimeout(resolve, 100));
 
     cueNext();
-  }
+  };
 
   const cueNext = (timeElapsed: number = 0) => {
     clearTimeout(timeoutRef.current);
-    
+
     if (currentCue.next > filesRef.current.length - 1 || currentCue.next === 0) {
       return;
     }
 
-    timeoutRef.current = setTimeout(() => {
-      switch (true) {
-        case isShuffle: {
-				  break;
+    timeoutRef.current = setTimeout(
+      () => {
+        switch (true) {
+          case isShuffle: {
+            break;
+          }
+          case isRepeat: {
+            break;
+          }
+          default: {
+            pausedAtRef.current = 0;
+            setCurrentCue((prev) => ({ now: prev.next, next: prev.next + 1 }));
+            break;
+          }
         }
-        case isRepeat: {
-          break;
-        }
-        default: {
-          pausedAtRef.current = 0;
-          setCurrentCue(prev => (
-            { now: prev.next, next: prev.next + 1 }
-          ));
-          break;
-        }
-      }
-    }, ((audioRef.current.duration - timeElapsed) * 1000) / 20);
-  }
+      },
+      ((audioRef.current.duration - timeElapsed) * 1000) / 20,
+    );
+  };
 
   const updateFiles = async (fileList: FileList) => {
     filesRef.current = [...filesRef.current, ...Array.from(fileList)];
@@ -74,13 +75,13 @@ export const AudioCueProvider = ({ children }: { children: ReactNode }) => {
       return;
     }
 
-    const next = Math.min(currentCue.now + 1, filesRef.current.length - 1)
+    const next = Math.min(currentCue.now + 1, filesRef.current.length - 1);
 
     metadataRef.current = await parseBlob(filesRef.current[currentCue.now]);
     audioRef.current.src = URL.createObjectURL(filesRef.current[currentCue.now]);
 
     setCurrentCue({ now: currentCue.now, next });
-  }
+  };
 
   const togglePlayback = () => {
     if (isEmptyAudio()) {
@@ -89,7 +90,7 @@ export const AudioCueProvider = ({ children }: { children: ReactNode }) => {
 
     switch (isNowPlaying) {
       case true: {
-        clearTimeout(timeoutRef.current)
+        clearTimeout(timeoutRef.current);
 
         audioRef.current.pause();
         pausedAtRef.current = audioRef.current.currentTime;
@@ -106,7 +107,7 @@ export const AudioCueProvider = ({ children }: { children: ReactNode }) => {
         break;
       }
     }
-  }
+  };
 
   const stop = () => {
     clearTimeout(timeoutRef.current);
@@ -116,7 +117,7 @@ export const AudioCueProvider = ({ children }: { children: ReactNode }) => {
 
     setCurrentCue({ now: 0, next: 0 });
     setIsNowPlaying(false);
-  }
+  };
 
   const updateCue = (cue: Cue) => setCurrentCue({ ...cue });
 
@@ -124,7 +125,7 @@ export const AudioCueProvider = ({ children }: { children: ReactNode }) => {
 
   return (
     <AudioCueContext
-      value={{ 
+      value={{
         currentCue,
         isNowPlaying,
         metadata: metadataRef.current,
@@ -135,5 +136,5 @@ export const AudioCueProvider = ({ children }: { children: ReactNode }) => {
     >
       {children}
     </AudioCueContext>
-  )
-}
+  );
+};

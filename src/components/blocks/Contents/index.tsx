@@ -1,11 +1,11 @@
-import { css } from '@styled-system/css'
-import MusicLibraryButton from '@/components/composites/MusicLibraryButton'
+import { css } from '@styled-system/css';
+import MusicLibraryButton from '@/components/composites/MusicLibraryButton';
 
 const Contents = () => (
   <div className={styles.root}>
     <MusicLibraryButton />
   </div>
-)
+);
 
 const styles = {
   root: css({
@@ -15,6 +15,6 @@ const styles = {
     overflow: 'auto',
     height: 'full',
   }),
-}
+};
 
-export default Contents
+export default Contents;

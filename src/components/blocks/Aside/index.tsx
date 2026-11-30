@@ -1,8 +1,6 @@
-import { css } from '@styled-system/css'
+import { css } from '@styled-system/css';
 
-const Aside = () => (
-  <div className={styles.root}>ASIDE_COMES_HERE</div>
-)
+const Aside = () => <div className={styles.root}>ASIDE_COMES_HERE</div>;
 
 const styles = {
   root: css({
@@ -11,6 +9,6 @@ const styles = {
     paddingInline: 'inset.md',
     height: 'full',
   }),
-}
+};
 
-export default Aside
+export default Aside;

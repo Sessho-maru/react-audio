@@ -1,4 +1,4 @@
-import { defineConfig } from '@pandacss/dev'
+import { defineConfig } from '@pandacss/dev';
 
 export default defineConfig({
   presets: ['@pandacss/preset-base', '@pandacss/preset-panda'],
@@ -19,7 +19,7 @@ export default defineConfig({
             DEFAULT: { value: '#3f51b5' },
           },
           lightIndigo: {
-            DEFAULT: { value:  '#e8eaf6'},
+            DEFAULT: { value: '#e8eaf6' },
           },
           lightGrey: {
             DEFAULT: { value: '#E8E8E8' },
@@ -39,11 +39,11 @@ export default defineConfig({
             },
             focus: {
               button: {
-                value: '3px solid {colors.app.secondary}'
-              }
-            }
+                value: '3px solid {colors.app.secondary}',
+              },
+            },
           },
-        },  
+        },
       },
       semanticTokens: {
         colors: {
@@ -55,10 +55,10 @@ export default defineConfig({
           },
           background: {
             aside: { value: '{colors.lightIndigo}' },
-          }
+          },
         },
       },
     },
   },
   outdir: 'styled-system',
-})
+});
