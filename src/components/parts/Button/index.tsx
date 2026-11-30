@@ -4,7 +4,7 @@ import type { SystemStyleObject } from '@styled-system/types'
 
 type Size = 'lg' | 'md' | 'sm'
 type Priority = 'first' | 'second' | 'third'
-type Shape = 'round' | 'rect'
+type Shape = 'circle' | 'rect'
 
 export type ButtonProps = ComponentPropsWithRef<'button'> & {
   size?: Size
@@ -87,7 +87,7 @@ const styles = {
         },
       },
       shape: {
-        round: {
+        circle: {
           width: 'var(--button-size)',
           height: 'var(--button-size)',
           borderRadius: '50%',
