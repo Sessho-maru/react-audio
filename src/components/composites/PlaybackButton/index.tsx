@@ -1,4 +1,5 @@
 import '@/waves.css'
+import { css } from '@styled-system/css';
 import Button from '@/components/parts/Button';
 import PlaybackIcon from '@/components/parts/Icons/PlaybackIcon';
 
@@ -14,9 +15,9 @@ const PlaybackButton = () => (
 )
 
 const styles = {
-  root: {
+  root: css.raw({
     marginLeft: '15px',
-  }
+  })
 }
 
 export default PlaybackButton;
