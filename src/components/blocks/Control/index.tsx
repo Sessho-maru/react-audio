@@ -1,7 +1,10 @@
 import { css } from '@styled-system/css'
+import PlaybackButton from '@/components/parts/buttons/PlaybackButton'
 
 const Control = () => (
-  <div className={styles.root}>CONTROL_COMES_HERE</div>
+  <div className={styles.root}>
+    <PlaybackButton />
+  </div>
 )
 
 const styles = {

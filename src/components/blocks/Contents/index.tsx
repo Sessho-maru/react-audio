@@ -1,10 +1,10 @@
 import { css } from '@styled-system/css'
+import LibraryButton from '@/components/parts/buttons/LibraryButton'
 
 const Contents = () => (
-  <div className={styles.root}>CONTENTS_COMES_HERE</div>
-  // path='/' -> Curation
-  // path='/{index}' -> Details
-  // path='/dl/{index}' -> Download
+  <div className={styles.root}>
+    <LibraryButton />
+  </div>
 )
 
 const styles = {
