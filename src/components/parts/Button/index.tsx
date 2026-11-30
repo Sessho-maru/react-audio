@@ -1,0 +1,125 @@
+import type { ComponentPropsWithRef, ReactNode } from 'react'
+import { css, cva, cx } from '@styled-system/css'
+import type { SystemStyleObject } from '@styled-system/types'
+
+type Size = 'lg' | 'md' | 'sm'
+type Priority = 'first' | 'second' | 'third'
+type Shape = 'round' | 'rect'
+
+export type ButtonProps = ComponentPropsWithRef<'button'> & {
+  size?: Size
+  priority?: Priority
+  shape?: Shape
+  icon?: (props: { className: string, viewBox: string; fill: string; }) => ReactNode
+  css?: SystemStyleObject
+}
+
+const Button = ({
+  size = 'md',
+  priority = 'first',
+  shape = 'rect',
+  icon,
+  children,
+  css: cssProp = {},
+  className,
+  type = 'button',
+  ...props
+}: ButtonProps) => (
+  <button
+    {...props}
+    type={type}
+    className={cx(css(styles.root({ size, priority, shape }), cssProp), className)}
+  >
+    {icon?.({ className: css(styles.icon({ size })), viewBox: '0 0 24 24', fill: '#F5F5F5' })}
+    {children}
+  </button>
+)
+
+const styles = {
+  root: cva({
+    base: {
+      display: 'flex',
+      position: 'relative',
+      alignItems: 'center',
+      justifyContent: 'center',
+      cursor: 'pointer',
+      boxShadow: '0 4px 6px -1px rgba(0,0,0,0.3), 0 2px 4px -1px rgba(0,0,0,0.24)',
+      _focusVisible: {
+        outline: 'none',
+        border: 'border.focus.button',
+      },
+      _disabled: {
+        cursor: 'not-allowed',
+        opacity: 0.5,
+      },
+    },
+    variants: {
+      size: {
+        lg: {
+          '--button-size': '5.3vw',
+          minWidth: '80px',
+          minHeight: '80px',
+          fontSize: '16px',
+        },
+        md: {
+          '--button-size': '60px',
+          minWidth: '60px',
+          minHeight: '60px',
+          fontSize: '14px',
+        },
+        sm: {
+          '--button-size': '50px',
+          minWidth: '50px',
+          minHeight: '50px',
+          fontSize: '13px',
+        },
+      },
+      priority: {
+        first: {
+          backgroundColor: 'app.primary',
+        },
+        second: {
+          backgroundColor: 'app.secondary',
+        },
+        third: {
+          backgroundColor: 'app.accent',
+          color: 'black',
+        },
+      },
+      shape: {
+        round: {
+          width: 'var(--button-size)',
+          height: 'var(--button-size)',
+          borderRadius: '50%',
+        },
+        rect: {
+          minHeight: 'var(--button-size)',
+          paddingInline: 'inset.md',
+          borderRadius: '0',
+        },
+      },
+    },
+  }).raw,
+  icon: cva({
+    variants: {
+      size: {
+        lg: {
+          width: '4vw',
+          height: '4vw',
+          minWidth: '60px',
+          minHeight: '60px',
+        },
+        md: {
+          width: '32px',
+          height: '32px',
+        },
+        sm: {
+          width: '24px',
+          height: '24px',
+        },
+      },
+    },
+  }).raw,
+}
+
+export default Button
