@@ -7,9 +7,8 @@ const Aside = () => (
 const styles = {
   root: css({
     borderRight: 'border.default',
-    backgroundColor: 'bg.aside',
+    backgroundColor: 'background.aside',
     paddingInline: 'inset.md',
-    paddingBlock: '0',
     height: 'full',
   }),
 }

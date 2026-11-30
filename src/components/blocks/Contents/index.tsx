@@ -1,9 +1,9 @@
 import { css } from '@styled-system/css'
-import LibraryButton from '@/components/parts/buttons/LibraryButton'
+import MusicLibraryButton from '@/components/composites/MusicLibraryButton'
 
 const Contents = () => (
   <div className={styles.root}>
-    <LibraryButton />
+    <MusicLibraryButton />
   </div>
 )
 

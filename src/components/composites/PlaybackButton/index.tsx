@@ -11,6 +11,7 @@ const PlaybackButton = () => (
     css={styles.root}
     className='waves-effect waves-light'
     icon={(props) => <PlaybackIcon {...props} />}
+    aria-label='toggle playback'
   />
 )
 

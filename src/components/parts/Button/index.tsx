@@ -1,5 +1,6 @@
-import type { ComponentPropsWithRef, ReactNode } from 'react'
+import { token } from '@styled-system/tokens'
 import { css, cva, cx } from '@styled-system/css'
+import type { ComponentPropsWithRef, ReactNode } from 'react'
 import type { SystemStyleObject } from '@styled-system/types'
 
 type Size = 'lg' | 'md' | 'sm'
@@ -30,7 +31,7 @@ const Button = ({
     type={type}
     className={cx(css(styles.root({ size, priority, shape }), cssProp), className)}
   >
-    {icon?.({ className: css(styles.icon({ size })), viewBox: '0 0 24 24', fill: '#F5F5F5' })}
+    {icon?.({ className: css(styles.icon({ size })), viewBox: '0 0 24 24', fill: token.var('colors.app.icon') })}
     {children}
   </button>
 )
@@ -82,8 +83,6 @@ const styles = {
           backgroundColor: 'app.secondary',
         },
         third: {
-          backgroundColor: 'app.accent',
-          color: 'black',
         },
       },
       shape: {

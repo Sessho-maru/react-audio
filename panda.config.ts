@@ -3,7 +3,6 @@ import { defineConfig } from '@pandacss/dev'
 export default defineConfig({
   presets: ['@pandacss/preset-base', '@pandacss/preset-panda'],
   preflight: true,
-  strictTokens: true,
   include: ['./src/**/*.{js,jsx,ts,tsx}'],
   exclude: [],
   theme: {
@@ -19,9 +18,12 @@ export default defineConfig({
           indigo: {
             DEFAULT: { value: '#3f51b5' },
           },
-          bg: {
-            aside: { value: '#e8eaf6' }
-          }
+          lightIndigo: {
+            DEFAULT: { value:  '#e8eaf6'},
+          },
+          lightGrey: {
+            DEFAULT: { value: '#E8E8E8' },
+          },
         },
         spacing: {
           inset: {
@@ -35,6 +37,11 @@ export default defineConfig({
             default: {
               value: '1.3px solid {colors.app.primary}',
             },
+            focus: {
+              button: {
+                value: '3px solid {colors.app.secondary}'
+              }
+            }
           },
         },  
       },
@@ -44,7 +51,11 @@ export default defineConfig({
             primary: { value: '{colors.orange}' },
             secondary: { value: '{colors.indigo}' },
             accent: { value: '{colors.amber}' },
+            icon: { value: '{colors.lightGrey}' },
           },
+          background: {
+            aside: { value: '{colors.lightIndigo}' },
+          }
         },
       },
     },
