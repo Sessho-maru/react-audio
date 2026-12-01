@@ -1,5 +1,4 @@
 import { createContext } from 'react';
-import { type IAudioMetadata } from 'music-metadata';
 
 export type Cue = {
   now: number;
@@ -9,10 +8,10 @@ export type Cue = {
 export type AudioCueContextValue = {
   currentCue: Cue;
   isNowPlaying: boolean;
-  metadata: IAudioMetadata;
-  updateFiles: (fileList: FileList) => Promise<void>;
   togglePlayback: () => void;
   updateCue: (cue: Cue) => void;
+  openAdd: () => void;
+  openNew: () => void;
 };
 
 export const AudioCueContext = createContext<AudioCueContextValue | null>(null);
