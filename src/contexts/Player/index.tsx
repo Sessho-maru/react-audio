@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { AudioCueContext, type Cue } from './context';
+import { PlayerContext, type Cue } from './context';
 import { useMusicLibrary } from '@/hooks/useMusicLibrary';
 
-export const AudioCueProvider = ({ children }: { children: ReactNode }) => {
+export const PlayerProvider = ({ children }: { children: ReactNode }) => {
   const [currentCue, setCurrentCue] = useState<Cue>({ now: 0, next: 0 });
   const [isNowPlaying, setIsNowPlaying] = useState<boolean>(false);
   const [isShuffle] = useState<boolean>(false);
@@ -98,7 +98,7 @@ export const AudioCueProvider = ({ children }: { children: ReactNode }) => {
   };
 
   return (
-    <AudioCueContext
+    <PlayerContext
       value={{
         currentCue,
         isNowPlaying,
@@ -110,6 +110,6 @@ export const AudioCueProvider = ({ children }: { children: ReactNode }) => {
     >
       {children}
       <input {...inputProps} />
-    </AudioCueContext>
+    </PlayerContext>
   );
 };

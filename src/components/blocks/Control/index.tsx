@@ -1,9 +1,9 @@
 import { css } from '@styled-system/css';
-import { useAudioCue } from '@/contexts/AudioCue/useAudioCue';
+import { usePlayer } from '@/hooks/usePlayer';
 import PlaybackButton from '@/components/composites/PlaybackButton';
 
 const Control = () => {
-  const { togglePlayback } = useAudioCue();
+  const { togglePlayback } = usePlayer();
 
   return (
     <div className={styles.root}>

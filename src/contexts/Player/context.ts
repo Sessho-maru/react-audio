@@ -5,7 +5,7 @@ export type Cue = {
   next: number;
 };
 
-export type AudioCueContextValue = {
+export type PlayerContextValue = {
   currentCue: Cue;
   isNowPlaying: boolean;
   togglePlayback: () => void;
@@ -14,4 +14,4 @@ export type AudioCueContextValue = {
   openNew: () => void;
 };
 
-export const AudioCueContext = createContext<AudioCueContextValue | null>(null);
+export const PlayerContext = createContext<PlayerContextValue | null>(null);

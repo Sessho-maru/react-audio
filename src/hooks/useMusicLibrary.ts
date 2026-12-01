@@ -1,6 +1,6 @@
 import { useRef, type ChangeEvent } from 'react';
 import { parseBlob, type IAudioMetadata } from 'music-metadata';
-import type { Cue } from '@/contexts/AudioCue/context';
+import type { Cue } from '@/contexts/Player/context';
 
 type LibraryMode = 'add' | 'new';
 

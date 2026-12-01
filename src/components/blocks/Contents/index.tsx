@@ -1,9 +1,9 @@
 import { css } from '@styled-system/css';
 import MusicLibraryButton from '@/components/composites/MusicLibraryButton';
-import { useAudioCue } from '@/contexts/AudioCue/useAudioCue';
+import { usePlayer } from '@/hooks/usePlayer';
 
 const Contents = () => {
-  const { openAdd, openNew } = useAudioCue();
+  const { openAdd, openNew } = usePlayer();
 
   return (
     <div className={styles.root}>
