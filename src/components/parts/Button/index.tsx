@@ -1,7 +1,10 @@
+import Waves from 'node-waves';
 import { token } from '@styled-system/tokens';
 import { css, cva, cx } from '@styled-system/css';
 import type { ComponentPropsWithRef, ReactNode } from 'react';
 import type { SystemStyleObject } from '@styled-system/types';
+
+Waves.init();
 
 type Size = 'lg' | 'md' | 'sm';
 type Priority = 'first' | 'second' | 'third';
@@ -67,13 +70,13 @@ const styles = {
           fontSize: '16px',
         },
         md: {
-          '--button-size': '60px',
+          '--button-size': '3.9vw',
           minWidth: '60px',
           minHeight: '60px',
           fontSize: '14px',
         },
         sm: {
-          '--button-size': '50px',
+          '--button-size': '3.3vw',
           minWidth: '50px',
           minHeight: '50px',
           fontSize: '13px',
@@ -112,14 +115,18 @@ const styles = {
           minHeight: '60px',
         },
         md: {
-          width: '32px',
-          height: '32px',
+          width: '2.1vw',
+          height: '2.1vw',
+          minWidth: '32px',
+          minHeight: '32px',
         },
         sm: {
-          width: '24px',
-          height: '24px',
+          width: '1.6vw',
+          height: '1.6vw',
+          minWidth: '24px',
+          minHeight: '24px',
         },
-      },
+      }
     },
   }).raw,
 };

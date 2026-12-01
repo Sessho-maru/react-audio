@@ -27,15 +27,14 @@ const MusicLibraryButton = ({ onAdd, onNew }: Props) => {
         icon={(props) => <MusicLibraryIcon {...props} />}
         aria-label='library options'
       />
-      <ul className={styles.actions} data-open={isOpen}>
+      <ul className={styles.options} data-open={isOpen}>
         <li>
           <Button
             priority='second'
             shape='circle'
             size='sm'
-            css={styles.action}
+            css={styles.add}
             className='waves-effect waves-light'
-            data-action='add'
             data-open={isOpen}
             onClick={onAdd}
             aria-label='add music'
@@ -48,9 +47,8 @@ const MusicLibraryButton = ({ onAdd, onNew }: Props) => {
             priority='second'
             shape='circle'
             size='sm'
-            css={styles.action}
+            css={styles.new}
             className='waves-effect waves-light'
-            data-action='new'
             data-open={isOpen}
             onClick={onNew}
             aria-label='add music with flush'
@@ -63,6 +61,20 @@ const MusicLibraryButton = ({ onAdd, onNew }: Props) => {
   );
 };
 
+const actionButton = {
+  color: 'white',
+  opacity: 0,
+  transform: 'scale(0.4) translateY(40px)',
+  transition:
+    'opacity 175ms cubic-bezier(0.25,0.46,0.45,0.94), transform 175ms cubic-bezier(0.25,0.46,0.45,0.94)',
+  '&[data-open="true"]': {
+    opacity: 1,
+    transform: 'scale(1) translateY(0)',
+    transitionDuration: '275ms',
+    transitionTimingFunction: 'cubic-bezier(0.455,0.03,0.515,0.955)',
+  },
+}
+
 const styles = {
   root: css({
     position: 'fixed',
@@ -70,7 +82,7 @@ const styles = {
     bottom: '23px',
     paddingTop: '15px',
   }),
-  actions: css({
+  options: css({
     position: 'absolute',
     left: '3px',
     right: '0',
@@ -91,25 +103,14 @@ const styles = {
       marginBottom: '12px',
     },
   }),
-  action: css.raw({
-    color: 'white',
-    opacity: 0,
-    transform: 'scale(0.4) translateY(40px)',
-    transition:
-      'opacity 175ms cubic-bezier(0.25,0.46,0.45,0.94), transform 175ms cubic-bezier(0.25,0.46,0.45,0.94)',
-    '&[data-open="true"]': {
-      opacity: 1,
-      transform: 'scale(1) translateY(0)',
-      transitionDuration: '275ms',
-      transitionTimingFunction: 'cubic-bezier(0.455,0.03,0.515,0.955)',
-    },
-    '&[data-action="add"]': {
-      backgroundColor: '#2196f3',
-    },
-    '&[data-action="new"]': {
-      backgroundColor: '#4caf50',
-    },
+  add: css.raw({
+    ...actionButton,
+    backgroundColor: '#2196f3',
   }),
+  new: css.raw({
+    ...actionButton,
+    backgroundColor: '#4caf50',
+  })
 };
 
 export default MusicLibraryButton;
