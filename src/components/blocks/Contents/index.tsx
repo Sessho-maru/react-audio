@@ -1,11 +1,16 @@
 import { css } from '@styled-system/css';
 import MusicLibraryButton from '@/components/composites/MusicLibraryButton';
+import { useAudioCue } from '@/contexts/AudioCue/useAudioCue';
 
-const Contents = () => (
-  <div className={styles.root}>
-    <MusicLibraryButton />
-  </div>
-);
+const Contents = () => {
+  const { openAdd, openNew } = useAudioCue();
+
+  return (
+    <div className={styles.root}>
+      <MusicLibraryButton onAdd={openAdd} onNew={openNew} />
+    </div>
+  );
+};
 
 const styles = {
   root: css({
