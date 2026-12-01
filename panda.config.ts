@@ -28,8 +28,11 @@ export default defineConfig({
         spacing: {
           inset: {
             md: {
-              value: '0.75rem',
+              value: '24px',
             },
+            xs: {
+              value: '12px',
+            }
           },
         },
         borders: {

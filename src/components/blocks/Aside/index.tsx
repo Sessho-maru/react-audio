@@ -6,7 +6,7 @@ const styles = {
   root: css({
     borderRight: 'border.default',
     backgroundColor: 'background.aside',
-    paddingInline: 'inset.md',
+    paddingInline: 'inset.xs',
     height: 'full',
   }),
 };

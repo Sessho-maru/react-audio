@@ -14,8 +14,8 @@ const Contents = () => {
 
 const styles = {
   root: css({
-    paddingInline: 'inset.md',
-    paddingBlock: 'inset.md',
+    paddingInline: 'inset.xs',
+    paddingBlock: 'inset.xs',
     display: 'block',
     overflow: 'auto',
     height: 'full',

@@ -89,7 +89,10 @@ const styles = {
         second: {
           backgroundColor: 'app.secondary',
         },
-        third: {},
+        third: {
+          backgroundColor: 'transparent',
+          boxShadow: 'none',
+        },
       },
       shape: {
         circle: {
@@ -99,7 +102,7 @@ const styles = {
         },
         rect: {
           minHeight: 'var(--button-size)',
-          paddingInline: 'inset.md',
+          paddingInline: 'inset.xs',
           borderRadius: '0',
         },
       },
