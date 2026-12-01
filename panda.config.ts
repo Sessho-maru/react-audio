@@ -30,9 +30,12 @@ export default defineConfig({
             md: {
               value: '24px',
             },
-            xs: {
+            sm: {
               value: '12px',
-            }
+            },
+            xs: {
+              value: '6px',
+            },
           },
         },
         borders: {

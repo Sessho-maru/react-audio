@@ -102,7 +102,8 @@ const styles = {
         },
         rect: {
           minHeight: 'var(--button-size)',
-          paddingInline: 'inset.xs',
+          paddingBlock: 'inset.xs',
+          paddingInline: 'inset.sm',
           borderRadius: '0',
         },
       },
