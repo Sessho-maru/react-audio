@@ -8,6 +8,8 @@
     "build": "panda codegen && tsc -b && vite build",
     "lint": "oxlint src vite.config.ts panda.config.ts",
     "format": "prettier --write .",
+    "storybook": "panda codegen && storybook dev -p 6006",
+    "build-storybook": "panda codegen && tsc -p .storybook/tsconfig.json && storybook build",
     "preview": "vite preview",
     "prepare": "panda codegen"
   },
@@ -22,6 +24,8 @@
     "@pandacss/dev": "^2.6.0",
     "@pandacss/preset-base": "2.6.0",
     "@pandacss/preset-panda": "2.6.0",
+    "@storybook/addon-docs": "^11.0.0",
+    "@storybook/react-vite": "^11.0.0",
     "@types/node": "^24.19.2",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
@@ -29,7 +33,9 @@
     "oxlint": "^1.90.0",
     "postcss": "^8.5.33",
     "prettier": "^3.10.1",
+    "storybook": "^11.0.0",
     "typescript": "~7.0.2",
+    "typescript-docgen": "npm:@typescript/typescript6@^6.0.2",
     "vite": "^8.3.6"
   },
   "packageManager": "pnpm@10.18.0",
