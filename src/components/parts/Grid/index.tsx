@@ -1,0 +1,40 @@
+import { type ReactNode } from 'react';
+import { cva } from '@styled-system/css';
+import Flex from '@/components/parts/Flex';
+
+type Props = {
+  children: ReactNode[];
+  columns: 3 | 4 | 6;
+};
+
+const Grid = ({ children, columns }: Props) => {
+  return (
+    !!children && (
+      <Flex as='ul' align='flex-start' wrap>
+        {children.map(item => (
+          <li className={styles.item({ columns })}>{item}</li>
+        ))}
+      </Flex>
+    )
+  );
+};
+
+const styles = {
+  item: cva({
+    base: {
+      boxSizing: 'border-box',
+      minWidth: '0',
+      flexShrink: 0,
+      paddingInline: 'inset.sm',
+    },
+    variants: {
+      columns: {
+        3: { width: '1/3' },
+        4: { width: '1/4' },
+        6: { width: '1/6' },
+      },
+    },
+  }),
+};
+
+export default Grid;
