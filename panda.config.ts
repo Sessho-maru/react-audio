@@ -15,6 +15,12 @@ export default defineConfig({
           amber: {
             DEFAULT: { value: '#ffab40' },
           },
+          blue: {
+            DEFAULT: { value: '#2196f3' }
+          },
+          red: {
+            DEFAULT: { value: '#EF3E2F' },
+          },
           indigo: {
             DEFAULT: { value: '#3f51b5' },
           },
@@ -27,6 +33,9 @@ export default defineConfig({
         },
         spacing: {
           inset: {
+            lg: {
+              value: '72px',
+            },
             md: {
               value: '24px',
             },
@@ -56,7 +65,9 @@ export default defineConfig({
           app: {
             primary: { value: '{colors.orange}' },
             secondary: { value: '{colors.indigo}' },
+            tertiary: { value: '{colors.blue}' },
             accent: { value: '{colors.amber}' },
+            destructive: { value: '{colors.red}' },
             icon: { value: '{colors.lightGrey}' },
           },
           background: {

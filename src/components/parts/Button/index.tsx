@@ -7,7 +7,7 @@ import type { SystemStyleObject } from '@styled-system/types';
 Waves.init();
 
 type Size = 'lg' | 'md' | 'sm';
-type Priority = 'first' | 'second' | 'third';
+type Priority = 'first' | 'second' | 'third' | 'ghost' | 'destructive';
 type Shape = 'circle' | 'rect';
 
 export type ButtonProps = ComponentPropsWithRef<'button'> & {
@@ -90,9 +90,15 @@ const styles = {
           backgroundColor: 'app.secondary',
         },
         third: {
+          backgroundColor: 'app.tertiary',
+        },
+        ghost: {
           backgroundColor: 'transparent',
           boxShadow: 'none',
         },
+        destructive: {
+          backgroundColor: 'app.destructive',
+        }
       },
       shape: {
         circle: {
@@ -101,7 +107,6 @@ const styles = {
           borderRadius: '50%',
         },
         rect: {
-          minHeight: 'var(--button-size)',
           paddingBlock: 'inset.xs',
           paddingInline: 'inset.sm',
           borderRadius: '0',
