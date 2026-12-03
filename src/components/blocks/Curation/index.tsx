@@ -1,0 +1,18 @@
+import type { ICommonTagsResult } from 'music-metadata';
+import Grid, { type GridSize } from '@/components/parts/Grid';
+import AudioCard from '@/components/composites/AudioCard';
+
+type Props = {
+  metadataList: ICommonTagsResult[];
+  gridSize: GridSize;
+};
+
+const Curation = ({ metadataList, gridSize }: Props) => (
+  <Grid columns={gridSize}>
+    {metadataList.map(metadata => (
+      <AudioCard metadata={metadata}/>
+    ))}
+  </Grid>
+);
+
+export default Curation;
