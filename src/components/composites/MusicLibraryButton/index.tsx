@@ -3,6 +3,8 @@ import { css } from '@styled-system/css';
 import { useState } from 'react';
 import Button from '@/components/parts/Button';
 import MusicLibraryIcon from '@/components/parts/Icons/MusicLibraryIcon';
+import MusicAddIcon from '@/components/parts/Icons/MusicLibraryIcon/MusicAddIcon';
+import MusicResetIcon from '@/components/parts/Icons/MusicLibraryIcon/MusicResetIocn';
 
 type Props = {
   onAdd?: () => void;
@@ -30,31 +32,29 @@ const MusicLibraryButton = ({ onAdd, onNew }: Props) => {
       <ul className={styles.options} data-open={isOpen}>
         <li>
           <Button
-            priority='second'
+            priority='third'
             shape='circle'
             size='sm'
             css={styles.add}
             className='waves-effect waves-light'
             data-open={isOpen}
             onClick={onAdd}
+            icon={(props) => <MusicAddIcon {...props}/>}
             aria-label='add music'
-          >
-            <span>ADD</span>
-          </Button>
+          />
         </li>
         <li>
           <Button
-            priority='second'
+            priority='destructive'
             shape='circle'
             size='sm'
             css={styles.new}
             className='waves-effect waves-light'
             data-open={isOpen}
             onClick={onNew}
+            icon={(props) => <MusicResetIcon {...props}/>}
             aria-label='add music with flush'
-          >
-            <span>NEW</span>
-          </Button>
+          />
         </li>
       </ul>
     </div>
@@ -105,11 +105,9 @@ const styles = {
   }),
   add: css.raw({
     ...actionButton,
-    backgroundColor: '#2196f3',
   }),
   new: css.raw({
     ...actionButton,
-    backgroundColor: '#4caf50',
   })
 };
 
