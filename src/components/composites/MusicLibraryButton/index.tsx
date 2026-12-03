@@ -8,10 +8,10 @@ import MusicResetIcon from '@/components/parts/Icons/MusicLibraryIcon/MusicReset
 
 type Props = {
   onAdd?: () => void;
-  onNew?: () => void;
+  onReset?: () => void;
 };
 
-const MusicLibraryButton = ({ onAdd, onNew }: Props) => {
+const MusicLibraryButton = ({ onAdd, onReset }: Props) => {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -51,9 +51,9 @@ const MusicLibraryButton = ({ onAdd, onNew }: Props) => {
             css={styles.new}
             className='waves-effect waves-light'
             data-open={isOpen}
-            onClick={onNew}
+            onClick={onReset}
             icon={(props) => <MusicResetIcon {...props}/>}
-            aria-label='add music with flush'
+            aria-label='reset curation'
           />
         </li>
       </ul>

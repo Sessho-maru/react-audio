@@ -13,9 +13,10 @@ export const PlayerProvider = ({ children }: { children: ReactNode }) => {
 
   const updateCue = (cue: Cue) => setCurrentCue({ ...cue });
 
-  const { filesRef, nowAudioRef, openAdd, openNew, inputProps, isEmptyAudio } = useMusicLibrary({
+  const { filesRef, nowAudioRef, nowMetadata, metadataList, add, reset, inputProps } = useMusicLibrary({
     currentCue,
     updateCue,
+    isNowPlaying
   });
 
   useEffect(() => {
@@ -72,7 +73,7 @@ export const PlayerProvider = ({ children }: { children: ReactNode }) => {
   };
 
   const togglePlayback = () => {
-    if (isEmptyAudio()) {
+    if (!nowAudioRef.current) {
       return;
     }
 
@@ -102,10 +103,12 @@ export const PlayerProvider = ({ children }: { children: ReactNode }) => {
       value={{
         currentCue,
         isNowPlaying,
+        nowMetadata,
+        metadataList,
         togglePlayback,
         updateCue,
-        openAdd,
-        openNew,
+        add,
+        reset,
       }}
     >
       {children}

@@ -5,14 +5,20 @@ import Curation from '@/components/blocks/Curation';
 import MusicLibraryButton from '@/components/composites/MusicLibraryButton';
 
 const Contents = () => {
-  const { openAdd, openNew, nowMetadata } = usePlayer();
+  const { add, reset, nowMetadata, metadataList } = usePlayer();
+
+  const displayMetadataList = metadataList.length > 0
+    ? metadataList.map(({ common }) => common)
+    : nowMetadata
+      ? [nowMetadata.common]
+      : [];
 
   return (
     <div className={styles.root}>
       <Routes>
-        <Route path='/' element={!!nowMetadata && <Curation metadataList={Array(7).fill(nowMetadata.common)}/>} />
+        <Route path='/' element={!!displayMetadataList.length && <Curation metadataList={displayMetadataList} gridSize={4}/>} />
       </Routes>
-      <MusicLibraryButton onAdd={openAdd} onNew={openNew} />
+      <MusicLibraryButton onAdd={add} onReset={reset} />
     </div>
   );
 };
@@ -20,7 +26,7 @@ const Contents = () => {
 const styles = {
   root: css({
     paddingInline: 'inset.lg',
-    paddingBlock: 'inset.sm',
+    paddingBlock: 'inset.md',
     display: 'block',
     overflow: 'auto',
     height: 'full',

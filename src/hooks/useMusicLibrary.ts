@@ -1,64 +1,78 @@
-import { useRef, type ChangeEvent } from 'react';
+import { useRef, useState, type ChangeEvent } from 'react';
 import { parseBlob, type IAudioMetadata } from 'music-metadata';
 import type { Cue } from '@/contexts/Player/context';
-
-type LibraryMode = 'add' | 'new';
 
 type Props = {
   currentCue: Cue;
   updateCue: (cue: Cue) => void;
+  isNowPlaying: boolean;
 };
 
-export const useMusicLibrary = ({ currentCue, updateCue }: Props) => {
+export const useMusicLibrary = ({ currentCue, updateCue, isNowPlaying }: Props) => {
+  const [metadataList, setMetadataList] = useState<IAudioMetadata[]>([]);
+
   const filesRef = useRef<File[]>([]);
   const nowAudioRef = useRef<HTMLAudioElement>(new Audio());
   const nowMetadataRef = useRef<IAudioMetadata | null>(null);
-
+  
   const inputRef = useRef<HTMLInputElement>(null);
-  const modeRef = useRef<LibraryMode>('add');
 
-  const isEmptyAudio = () => filesRef.current.length === 0;
-
-  const openFileDialog = (mode: LibraryMode) => {
-    modeRef.current = mode;
-    inputRef.current?.click();
-  };
-
-  const updateFiles = (files: File[], mode: LibraryMode = 'add') => {
-    if (files.length === 0) {
-      return;
+  const onReset = () => {
+    if (isNowPlaying) {
+      nowAudioRef.current.pause();
     }
 
-    filesRef.current = mode === 'new' ? files : [...filesRef.current, ...files];
+    filesRef.current = [];
+    nowAudioRef.current = new Audio();
+    nowMetadataRef.current = null;
+
+    setMetadataList([]);
   };
 
   const prepareNow = async () => {
-    nowMetadataRef.current = await parseBlob(filesRef.current[currentCue.now]);
+    const { now } = currentCue;
 
-    const now = modeRef.current === 'new' ? 0 : currentCue.now;
+    nowMetadataRef.current = await parseBlob(filesRef.current[now]);
+
     const next = Math.min(now + 1, filesRef.current.length - 1);
 
     nowAudioRef.current.src = URL.createObjectURL(filesRef.current[now]);
     updateCue({ now, next });
   };
 
+  const prepareList = async () => {
+    const parsedList = await Promise.all(
+      filesRef.current.slice(1).map(async (file) => await parseBlob(file))
+    );
+    
+    setMetadataList([nowMetadataRef.current!, ...parsedList]);
+  }
+
   const handleChange = async (event: ChangeEvent<HTMLInputElement>) => {
-    await processFiles(Array.from(event.currentTarget.files ?? []));
+    const arr = Array.from(event.currentTarget.files ?? []);
+
+    if (arr.length === 0) {
+      return;
+    }
+
+    filesRef.current = [...filesRef.current, ...arr];
+    
+    await processFiles();
     event.currentTarget.value = '';
   };
 
-  const processFiles = async (files: File[]) => {
-    updateFiles(files);
+  const processFiles = async () => {
     await prepareNow();
+    await prepareList();
   };
 
   return {
     filesRef,
     nowAudioRef,
-    nowMetadataRef,
-    isEmptyAudio,
-    openAdd: () => openFileDialog('add'),
-    openNew: () => openFileDialog('new'),
+    nowMetadata: nowMetadataRef.current,
+    metadataList,
+    add: () => inputRef.current?.click(),
+    reset: onReset,
     inputProps: {
       ref: inputRef,
       type: 'file' as const,
