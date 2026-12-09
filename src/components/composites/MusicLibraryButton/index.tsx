@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Button from '@/components/parts/Button';
 import MusicLibraryIcon from '@/components/parts/Icons/MusicLibraryIcon';
 import MusicAddIcon from '@/components/parts/Icons/MusicLibraryIcon/MusicAddIcon';
-import MusicResetIcon from '@/components/parts/Icons/MusicLibraryIcon/MusicResetIocn';
+import MusicResetIcon from '@/components/parts/Icons/MusicLibraryIcon/MusicResetIcon';
 
 type Props = {
   onAdd?: () => void;
