@@ -2,9 +2,11 @@ import { type ReactNode } from 'react';
 import { cva } from '@styled-system/css';
 import Flex from '@/components/parts/Flex';
 
+export type GridSize = 3 | 4 | 6;
+
 type Props = {
   children: ReactNode[];
-  columns: 3 | 4 | 6;
+  columns: GridSize;
 };
 
 const Grid = ({ children, columns }: Props) => {

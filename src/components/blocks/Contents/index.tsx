@@ -1,10 +1,15 @@
-import { Route, Routes } from 'react-router';
 import { css } from '@styled-system/css';
+import { Route, Routes } from 'react-router';
 import { usePlayer } from '@/hooks/usePlayer';
 import Curation from '@/components/blocks/Curation';
 import MusicLibraryButton from '@/components/composites/MusicLibraryButton';
+import type { GridSize } from '@/components/parts/Grid';
 
-const Contents = () => {
+type Props = {
+  gridSize: GridSize;
+}
+
+const Contents = ({ gridSize }: Props) => {
   const { add, reset, nowMetadata, metadataList } = usePlayer();
 
   const displayMetadataList = metadataList.length > 0
@@ -16,7 +21,7 @@ const Contents = () => {
   return (
     <div className={styles.root}>
       <Routes>
-        <Route path='/' element={!!displayMetadataList.length && <Curation metadataList={displayMetadataList} gridSize={4}/>} />
+        <Route path='/' element={!!displayMetadataList.length && <Curation metadataList={displayMetadataList} gridSize={gridSize}/>} />
       </Routes>
       <MusicLibraryButton onAdd={add} onReset={reset} />
     </div>
