@@ -3,7 +3,7 @@ import { PlayerContext, type Cue } from './context';
 import { useMusicLibrary } from '@/hooks/useMusicLibrary';
 
 export const PlayerProvider = ({ children }: { children: ReactNode }) => {
-  const [currentCue, setCurrentCue] = useState<Cue>({ now: 0, next: 0 });
+  const [currentCue, setCurrentCue] = useState<Cue>({ now: -1, next: -1 });
   const [isNowPlaying, setIsNowPlaying] = useState<boolean>(false);
   const [isShuffle] = useState<boolean>(false);
   const [isRepeat] = useState<boolean>(false);
@@ -12,6 +12,7 @@ export const PlayerProvider = ({ children }: { children: ReactNode }) => {
   const timeoutRef = useRef<number>(0);
 
   const updateCue = (cue: Cue) => setCurrentCue({ ...cue });
+  const setNowPlaying = () => setIsNowPlaying(true);
 
   const { filesRef, nowAudioRef, nowMetadata, metadataList, add, reset, inputProps } = useMusicLibrary({
     currentCue,
@@ -67,9 +68,7 @@ export const PlayerProvider = ({ children }: { children: ReactNode }) => {
             break;
           }
         }
-      },
-      ((nowAudioRef.current.duration - timeElapsed) * 1000) / 20,
-    );
+      }, (nowAudioRef.current.duration - timeElapsed) * 1000);
   };
 
   const togglePlayback = () => {
@@ -98,6 +97,14 @@ export const PlayerProvider = ({ children }: { children: ReactNode }) => {
     }
   };
 
+  const Stop = () => {
+    nowAudioRef.current.pause();
+    nowAudioRef.current.src = '';
+
+    setIsNowPlaying(false);
+    updateCue({ now: -1, next: -1 });
+  }
+
   return (
     <PlayerContext
       value={{
@@ -105,8 +112,10 @@ export const PlayerProvider = ({ children }: { children: ReactNode }) => {
         isNowPlaying,
         nowMetadata,
         metadataList,
+        setNowPlaying,
         togglePlayback,
         updateCue,
+        Stop,
         add,
         reset,
       }}

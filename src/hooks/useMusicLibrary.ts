@@ -29,15 +29,10 @@ export const useMusicLibrary = ({ currentCue, updateCue, isNowPlaying }: Props) 
     setMetadataList([]);
   };
 
-  const prepareNow = async () => {
-    const { now } = currentCue;
-
-    nowMetadataRef.current = await parseBlob(filesRef.current[now]);
-
-    const next = Math.min(now + 1, filesRef.current.length - 1);
-
-    nowAudioRef.current.src = URL.createObjectURL(filesRef.current[now]);
-    updateCue({ now, next });
+  const prepareInitial = async () => {
+    nowMetadataRef.current = await parseBlob(filesRef.current[0]);
+    nowAudioRef.current.src = URL.createObjectURL(filesRef.current[0]);
+    updateCue({ now: -1, next: -1 });
   };
 
   const prepareList = async () => {
@@ -62,7 +57,10 @@ export const useMusicLibrary = ({ currentCue, updateCue, isNowPlaying }: Props) 
   };
 
   const processFiles = async () => {
-    await prepareNow();
+    if (currentCue.now === -1) {
+      await prepareInitial();
+    }
+
     await prepareList();
   };
 

@@ -11,8 +11,10 @@ export type PlayerContextValue = {
   isNowPlaying: boolean;
   nowMetadata: IAudioMetadata | null;
   metadataList: IAudioMetadata[]; 
+  setNowPlaying: () => void;
   togglePlayback: () => void;
   updateCue: (cue: Cue) => void;
+  Stop: () => void;
   add: () => void;
   reset: () => void;
 };
