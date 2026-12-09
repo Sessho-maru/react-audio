@@ -10,7 +10,7 @@ type Props = {
 const PlaybackButton = ({ onTogglePlayback }: Props) => (
   <Button
     priority='first'
-    shape='circle'
+    type='circle'
     size='lg'
     css={styles.root}
     className='waves-effect waves-light'

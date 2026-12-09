@@ -15,6 +15,7 @@ const GridSizeSelect = ({ updateGridSize }: Props) => (
         <Button
           size='sm'
           priority='ghost'
+          type='amulet'
           css={styles.item}
           aria-label={`show curation on 3 columns`}
           onClick={() => updateGridSize(3)}
@@ -26,6 +27,7 @@ const GridSizeSelect = ({ updateGridSize }: Props) => (
         <Button
           size='sm'
           priority='ghost'
+          type='amulet'
           css={styles.item}
           aria-label={`show curation on 4 columns`}
           onClick={() => updateGridSize(4)}
@@ -37,6 +39,7 @@ const GridSizeSelect = ({ updateGridSize }: Props) => (
         <Button
           size='sm'
           priority='ghost'
+          type='amulet'
           css={styles.item}
           aria-label={`show curation on 6 columns`}
           onClick={() => updateGridSize(6)}
@@ -56,10 +59,9 @@ const styles = {
     paddingTop: 'inset.md',
   }),
   item: css.raw({
-    minWidth: '0',
-    borderRadius: '15px',
-    backgroundColor: 'darkIndigo',
     color: 'lightGrey',
+    fontSize: '20px',
+    backgroundColor: 'darkIndigo',
     _hover: {
       backgroundColor: 'app.accent',
     },

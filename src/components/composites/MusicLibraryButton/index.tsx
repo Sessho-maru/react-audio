@@ -22,7 +22,7 @@ const MusicLibraryButton = ({ onAdd, onReset }: Props) => {
     >
       <Button
         priority='second'
-        shape='circle'
+        type='circle'
         size='md'
         className='waves-effect waves-light'
         aria-expanded={isOpen}
@@ -33,7 +33,7 @@ const MusicLibraryButton = ({ onAdd, onReset }: Props) => {
         <li>
           <Button
             priority='third'
-            shape='circle'
+            type='circle'
             size='sm'
             css={styles.add}
             className='waves-effect waves-light'
@@ -46,7 +46,7 @@ const MusicLibraryButton = ({ onAdd, onReset }: Props) => {
         <li>
           <Button
             priority='destructive'
-            shape='circle'
+            type='circle'
             size='sm'
             css={styles.new}
             className='waves-effect waves-light'
