@@ -27,6 +27,9 @@ export default defineConfig({
           lightIndigo: {
             DEFAULT: { value: '#e8eaf6' },
           },
+          darkIndigo: {
+            DEFAULT: { value: '#5F75F166' },
+          },
           lightGrey: {
             DEFAULT: { value: '#E8E8E8' },
           },
@@ -59,6 +62,17 @@ export default defineConfig({
             },
           },
         },
+        radii: {
+          circle: {
+            value: '999px'
+          },
+          rect: {
+            value: '0px',
+          },
+          amulet: {
+            value: '15px'
+          }
+        }
       },
       semanticTokens: {
         colors: {

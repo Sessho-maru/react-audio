@@ -8,12 +8,12 @@ Waves.init();
 
 type Size = 'lg' | 'md' | 'sm';
 type Priority = 'first' | 'second' | 'third' | 'ghost' | 'destructive';
-type Shape = 'circle' | 'rect';
+type Type = 'circle' | 'rect' | 'amulet';
 
-export type ButtonProps = ComponentPropsWithRef<'button'> & {
+export type ButtonProps = Omit<ComponentPropsWithRef<'button'>, 'type'> & {
   size?: Size;
   priority?: Priority;
-  shape?: Shape;
+  type?: Type;
   icon?: (props: { className: string; viewBox: string; fill: string }) => ReactNode;
   css?: SystemStyleObject;
 };
@@ -21,18 +21,18 @@ export type ButtonProps = ComponentPropsWithRef<'button'> & {
 const Button = ({
   size = 'md',
   priority = 'first',
-  shape = 'rect',
+  type = 'rect',
   icon,
   children,
   css: cssProp = {},
   className,
-  type = 'button',
   ...props
 }: ButtonProps) => (
   <button
     {...props}
-    type={type}
-    className={cx(css(styles.root({ size, priority, shape }), cssProp), className)}
+    type={'button'}
+    className={cx(css(styles.root({ size, priority, type }), cssProp), className)}
+    tabIndex={priority === 'ghost' ? -1 : props.tabIndex}
   >
     {icon?.({
       className: css(styles.icon({ size })),
@@ -67,19 +67,16 @@ const styles = {
           '--button-size': '5.3vw',
           minWidth: '80px',
           minHeight: '80px',
-          fontSize: '16px',
         },
         md: {
           '--button-size': '3.9vw',
           minWidth: '60px',
           minHeight: '60px',
-          fontSize: '14px',
         },
         sm: {
           '--button-size': '3.3vw',
           minWidth: '50px',
           minHeight: '50px',
-          fontSize: '13px',
         },
       },
       priority: {
@@ -100,17 +97,23 @@ const styles = {
           backgroundColor: 'app.destructive',
         }
       },
-      shape: {
+      type: {
         circle: {
           width: 'var(--button-size)',
           height: 'var(--button-size)',
-          borderRadius: '50%',
+          borderRadius: 'circle',
         },
         rect: {
           paddingBlock: 'inset.xs',
           paddingInline: 'inset.sm',
-          borderRadius: '0',
+          borderRadius: 'rect',
         },
+        amulet: {
+          paddingBlock: 'inset.xs',
+          paddingInline: 'inset.sm',
+          minWidth: '0',
+          borderRadius: 'amulet',
+        }
       },
     },
   }).raw,
