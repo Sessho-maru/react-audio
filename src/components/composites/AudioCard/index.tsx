@@ -1,6 +1,6 @@
 import type { ICommonTagsResult } from 'music-metadata';
 import { css } from '@styled-system/css';
-import AlbumCover from '@/components/composites/AlbumCover';
+import AlbumCover from '@/components/composites/AudioCard/AlbumCover';
 import Button from '@/components/parts/Button';
 import type { GridSize } from '@/components/parts/Grid';
 
