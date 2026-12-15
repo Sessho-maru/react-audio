@@ -4,11 +4,12 @@ import type { Cue } from '@/contexts/Player/context';
 
 type Props = {
   currentCue: Cue;
-  updateCue: (cue: Cue) => void;
   isNowPlaying: boolean;
+  updateCue: (cue: Cue) => void;
+  updateIsNowPlaying: (boolean: boolean) => void;
 };
 
-export const useMusicLibrary = ({ currentCue, updateCue, isNowPlaying }: Props) => {
+export const useMusicLibrary = ({ currentCue, isNowPlaying, updateCue, updateIsNowPlaying }: Props) => {
   const [metadataList, setMetadataList] = useState<IAudioMetadata[]>([]);
 
   const filesRef = useRef<File[]>([]);
@@ -23,10 +24,12 @@ export const useMusicLibrary = ({ currentCue, updateCue, isNowPlaying }: Props) 
     }
 
     filesRef.current = [];
-    nowAudioRef.current = new Audio();
+    nowAudioRef.current.src = '';
     nowMetadataRef.current = null;
 
     setMetadataList([]);
+    updateIsNowPlaying(false);
+    updateCue({ now: -1, next: -1 });
   };
 
   const prepareInitial = async () => {

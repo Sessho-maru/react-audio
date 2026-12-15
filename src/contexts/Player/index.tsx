@@ -12,12 +12,13 @@ export const PlayerProvider = ({ children }: { children: ReactNode }) => {
   const timeoutRef = useRef<number>(0);
 
   const updateCue = (cue: Cue) => setCurrentCue({ ...cue });
-  const setNowPlaying = () => setIsNowPlaying(true);
+  const updateIsNowPlaying = (boolean: boolean) => setIsNowPlaying(boolean);
 
   const { filesRef, nowAudioRef, nowMetadata, metadataList, add, reset, inputProps } = useMusicLibrary({
     currentCue,
+    isNowPlaying,
     updateCue,
-    isNowPlaying
+    updateIsNowPlaying,
   });
 
   useEffect(() => {
@@ -112,7 +113,7 @@ export const PlayerProvider = ({ children }: { children: ReactNode }) => {
         isNowPlaying,
         nowMetadata,
         metadataList,
-        setNowPlaying,
+        updateIsNowPlaying,
         togglePlayback,
         updateCue,
         Stop,

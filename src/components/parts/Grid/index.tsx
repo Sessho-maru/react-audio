@@ -6,15 +6,15 @@ export type GridSize = 3 | 4 | 6;
 
 type Props = {
   children: ReactNode[];
-  columns: GridSize;
+  gridSize: GridSize;
 };
 
-const Grid = ({ children, columns }: Props) => {
+const Grid = ({ children, gridSize }: Props) => {
   return (
     !!children && (
       <Flex as='ul' align='flex-start' wrap>
         {children.map(item => (
-          <li className={styles.item({ columns })}>{item}</li>
+          <li className={styles.item({ gridSize })}>{item}</li>
         ))}
       </Flex>
     )
@@ -30,7 +30,7 @@ const styles = {
       paddingInline: 'inset.sm',
     },
     variants: {
-      columns: {
+      gridSize: {
         3: { width: '1/3' },
         4: { width: '1/4' },
         6: { width: '1/6' },

@@ -13,7 +13,7 @@ type Props = {
 };
 
 const AudioCard = ({ cueIndex, metadata, gridSize  }: Props) => {
-  const { currentCue, updateCue, Stop, setNowPlaying, isNowPlaying } = usePlayer();
+  const { currentCue, updateCue, Stop, updateIsNowPlaying, isNowPlaying } = usePlayer();
 
   const title = metadata.title?.trim() || 'Untitled';
 
@@ -26,7 +26,7 @@ const AudioCard = ({ cueIndex, metadata, gridSize  }: Props) => {
     }
 
     if (!isNowPlaying) {
-      setNowPlaying();
+      updateIsNowPlaying(true);
     }
 
     updateCue({ now: cueIndex, next: cueIndex + 1 });

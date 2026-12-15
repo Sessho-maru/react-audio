@@ -7,7 +7,7 @@ import { useBreakpointValue } from '@/hooks/useBreakpointValue';
 import type { GridSize } from '@/components/parts/Grid';
 
 const AppTemplate = () => {
-  const [ gridSize, setGridSize ] = useState<GridSize>(3);
+  const [gridSize, setGridSize] = useState<GridSize>(3);
   const computedSize = useBreakpointValue<GridSize>({
     base: gridSize,
     lgDown: 6,
