@@ -1,8 +1,14 @@
 import type { CSSProperties, ElementType, FC, ReactNode } from 'react';
 import { css, cva, cx } from '@styled-system/css';
-import type { SystemStyleObject } from '@styled-system/types';
+import type { SpacingToken, SystemStyleObject } from '@styled-system/types';
+import { token } from '@styled-system/tokens';
 
-export type Gap = number;
+type GapToken =
+  Extract<SpacingToken, `gap.${string}`> extends `gap.${infer Name}`
+    ? Name
+    : never;
+
+type Gap = number | GapToken;
 
 type Props<T extends ElementType | FC> = Omit<React.ComponentPropsWithoutRef<T>, 'as'> & {
   children: ReactNode;
@@ -12,6 +18,16 @@ type Props<T extends ElementType | FC> = Omit<React.ComponentPropsWithoutRef<T>,
   justify?: 'flex-start' | 'flex-end' | 'center' | 'space-between' | 'space-around';
   as?: T;
   css?: SystemStyleObject;
+};
+
+const getGap = (gap?: Gap) => {
+  if (typeof gap === 'undefined') return undefined;
+
+  if (typeof gap === 'number') {
+    return `${gap}px`;
+  }
+
+  return token.var(`spacing.gap.${gap}`);
 };
 
 const Flex = <T extends ElementType = 'div'>({
@@ -33,7 +49,7 @@ const Flex = <T extends ElementType = 'div'>({
       {...props}
       data-wrap={wrap}
       className={cx(css(styles.root({ wrap, align, justify }), cssProp), className)}
-      style={{ '--flex-gap': `${gap}px`, ...style } as CSSProperties}
+      style={{ '--flex-gap': getGap(gap), ...style } as CSSProperties}
     >
       {children}
     </Tag>
