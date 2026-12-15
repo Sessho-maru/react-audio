@@ -13,7 +13,7 @@ type Props = {
   gridSize: GridSize;
 };
 
-const AudioCard = ({ cueIndex, metadata, gridSize  }: Props) => {
+const AudioCard = ({ cueIndex, metadata, gridSize }: Props) => {
   const { currentCue, updateCue, Stop, updateIsNowPlaying, isNowPlaying } = usePlayer();
 
   const title = metadata.title?.trim() || 'Untitled';

@@ -20,7 +20,6 @@ const styles = {
   root: css({
     borderBottom: 'border.default',
     paddingInline: 'inset.xs',
-    paddingBlock: '0',
     display: 'flex',
     alignItems: 'center',
     height: 'full',
