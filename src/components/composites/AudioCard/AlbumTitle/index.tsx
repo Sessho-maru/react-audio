@@ -1,4 +1,5 @@
 import { css } from "@styled-system/css";
+import Text from '@/components/parts/Text';
 
 type Props = {
   title: string;
@@ -7,20 +8,14 @@ type Props = {
 const AlbumTitle = ({ title }: Props) => {
   return (
     <div className={styles.root}>
-      <p>{title}</p>
+      <Text type='link' ellipsis>{title}</Text>
     </div>
   );
 }
 
 const styles = {
   root: css({
-    color: '#039be5',
     padding: 'inset.md',
-    '& > p': {
-      whiteSpace: 'nowrap',
-      overflow: 'hidden',
-      textOverflow: 'ellipsis',
-    },
   }),
 }
 

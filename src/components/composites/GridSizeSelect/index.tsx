@@ -1,6 +1,7 @@
 import { css } from '@styled-system/css';
 import Button from '@/components/parts/Button';
 import Flex from '@/components/parts/Flex';
+import Text from '@/components/parts/Text';
 import type { GridSize } from '@/components/parts/Grid';
 import Stack from '@/components/parts/Stack';
 
@@ -10,7 +11,7 @@ type Props = {
 
 const GridSizeSelect = ({ updateGridSize }: Props) => (
   <Stack gap={'sm'} className={styles.root}>
-    <span>Change Grid Size</span>
+    <Text type='label' size='sm'>Change Grid Size</Text>
     <Flex as='ul' justify='space-around'>
       <li>
         <Button

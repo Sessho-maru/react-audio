@@ -1,6 +1,7 @@
 import type { ICommonTagsResult } from 'music-metadata';
 import { css } from '@styled-system/css';
 import AlbumCover from '@/components/composites/AudioCard/AlbumCover';
+import Text from '@/components/parts/Text';
 import Button from '@/components/parts/Button';
 import type { GridSize } from '@/components/parts/Grid';
 import { usePlayer } from '@/hooks/usePlayer';
@@ -19,7 +20,7 @@ const AudioCard = ({ cueIndex, metadata, gridSize  }: Props) => {
 
   const isCuePlaying = () => cueIndex === currentCue.now;
 
-  const handleAction = () => {
+  const handlePlayback = () => {
     if (isCuePlaying()) {
       Stop();
       return;
@@ -36,13 +37,13 @@ const AudioCard = ({ cueIndex, metadata, gridSize  }: Props) => {
     <article className={styles.root}>
       <AlbumCover pictures={metadata.picture} alt={`${title} album cover`} />
       {gridSize !== 6 && <AlbumTitle title={title} />}
-      <div className={styles.action} data-current={isCuePlaying()}>
+      <div className={styles.playback} data-current={isCuePlaying()}>
         <Button
           priority='ghost'
           size='md'
-          onClick={() => handleAction()}
+          onClick={() => handlePlayback()}
         >
-          {currentCue.now === cueIndex ? 'STOP' : 'PLAY'}
+          <Text>{currentCue.now === cueIndex ? 'STOP' : 'PLAY'}</Text>
         </Button>
       </div>
     </article>
@@ -60,7 +61,7 @@ const styles = {
       boxShadow: '0 8px 17px 0 rgba(0,0,0,0.2), 0 6px 20px 0 rgba(0,0,0,0.19)',
     },
   }),
-  action: css({
+  playback: css({
     position: 'relative',
     paddingInline: 'inset.sm',
     borderTop: '1px solid rgba(160,160,160,0.2)',
