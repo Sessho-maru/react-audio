@@ -16,6 +16,7 @@ const styles = {
   root: css({
     borderRight: 'border.default',
     backgroundColor: 'background.aside',
+    paddingBlock: 'inset.md',
     paddingInline: 'inset.md',
     height: 'full',
   }),

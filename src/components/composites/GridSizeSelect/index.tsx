@@ -10,8 +10,8 @@ type Props = {
 };
 
 const GridSizeSelect = ({ updateGridSize }: Props) => (
-  <Stack gap={'sm'} className={styles.root}>
-    <Text type='label' size='sm'>Change Grid Size</Text>
+  <Stack gap={'sm'}>
+    <Text type='label' size='sm'>Grid Size</Text>
     <Flex as='ul' justify='space-around'>
       <li>
         <Button
@@ -54,9 +54,6 @@ const GridSizeSelect = ({ updateGridSize }: Props) => (
 );
 
 const styles = {
-  root: css({
-    paddingTop: 'inset.md',
-  }),
   item: css.raw({
     color: 'lightGrey',
     fontSize: '20px',
