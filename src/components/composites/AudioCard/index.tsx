@@ -20,7 +20,7 @@ const AudioCard = ({ cueIndex, metadata, gridSize }: Props) => {
 
   const isCuePlaying = () => cueIndex === currentCue.now;
 
-  const handlePlayback = () => {
+  const handleCueInterrupt = () => {
     if (isCuePlaying()) {
       Stop();
       return;
@@ -37,11 +37,11 @@ const AudioCard = ({ cueIndex, metadata, gridSize }: Props) => {
     <article className={styles.root}>
       <AlbumCover pictures={metadata.picture} alt={`${title} album cover`} />
       {gridSize !== 6 && <AlbumTitle title={title} />}
-      <div className={styles.playback} data-current={isCuePlaying()}>
+      <div className={styles.cueInterrupt} data-current={isCuePlaying()}>
         <Button
           priority='ghost'
           size='md'
-          onClick={() => handlePlayback()}
+          onClick={() => handleCueInterrupt()}
         >
           <Text>{currentCue.now === cueIndex ? 'STOP' : 'PLAY'}</Text>
         </Button>
@@ -61,7 +61,7 @@ const styles = {
       boxShadow: '0 8px 17px 0 rgba(0,0,0,0.2), 0 6px 20px 0 rgba(0,0,0,0.19)',
     },
   }),
-  playback: css({
+  cueInterrupt: css({
     position: 'relative',
     paddingInline: 'inset.sm',
     borderTop: '1px solid rgba(160,160,160,0.2)',
