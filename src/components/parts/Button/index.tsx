@@ -92,6 +92,14 @@ const styles = {
         ghost: {
           backgroundColor: 'transparent',
           boxShadow: 'none',
+          border: 'none',
+          _focus: {
+            outline: 'none',
+            border: 'none',
+          },
+          _focusVisible: {
+            border: 'none',
+          },
         },
         destructive: {
           backgroundColor: 'app.destructive',
