@@ -30,7 +30,7 @@ const Contents = ({ gridSize }: Props) => {
 
 const styles = {
   root: css({
-    paddingInline: 'inset.lg',
+    paddingInline: 'inset.2xl',
     paddingBlock: 'inset.md',
     display: 'block',
     overflow: 'auto',

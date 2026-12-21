@@ -5,14 +5,14 @@ import { parseBlob } from 'music-metadata';
 
 export const PlayerProvider = ({ children }: { children: ReactNode }) => {
   const [currentCue, setCurrentCue] = useState<Cue>({ now: -1, next: -1 });
+  const [isRepeat, setIsRepeat] = useState<boolean>(false);
   const [isNowPlaying, setIsNowPlaying] = useState<boolean>(false);
-  const [isShuffle] = useState<boolean>(false);
-  const [isRepeat] = useState<boolean>(false);
 
   const pausedAtRef = useRef<number>(0);
   const timeoutRef = useRef<number>(0);
 
   const updateCue = (cue: Cue) => setCurrentCue({ ...cue });
+  const updateIsRepeat = (boolean: boolean) => setIsRepeat(boolean);
   const updateIsNowPlaying = (boolean: boolean) => setIsNowPlaying(boolean);
 
   const { filesRef, nowAudioRef, metadataList, nowMetadata, updateNowMetadata,add, reset, inputProps } = useMusicLibrary({
@@ -60,9 +60,6 @@ export const PlayerProvider = ({ children }: { children: ReactNode }) => {
     timeoutRef.current = setTimeout(
       () => {
         switch (true) {
-          case isShuffle: {
-            break;
-          }
           case isRepeat: {
             break;
           }
@@ -114,9 +111,11 @@ export const PlayerProvider = ({ children }: { children: ReactNode }) => {
       value={{
         currentCue,
         isNowPlaying,
+        isRepeat,
         nowMetadata,
         metadataList,
         updateIsNowPlaying,
+        updateIsRepeat,
         togglePlayback,
         updateCue,
         Stop,

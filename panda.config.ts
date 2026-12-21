@@ -89,8 +89,11 @@ export default defineConfig({
         },
         spacing: {
           inset: {
-            lg: {
+            '2xl': {
               value: '72px',
+            },
+            lg: {
+              value: '48px',
             },
             md: {
               value: '24px',
