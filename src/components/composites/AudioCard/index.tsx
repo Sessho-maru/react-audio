@@ -36,14 +36,14 @@ const AudioCard = ({ cueIndex, metadata, gridSize }: Props) => {
   return (
     <article className={styles.root}>
       <AlbumCover pictures={metadata.picture} alt={`${title} album cover`} />
-      {gridSize !== 6 && <AlbumTitle title={title} />}
+      {gridSize !== 6 && <AlbumTitle title={title} current={isCuePlaying()}/>}
       <div className={styles.cueInterrupt} data-current={isCuePlaying()}>
         <Button
           priority='ghost'
           size='md'
           onClick={() => handleCueInterrupt()}
         >
-          <Text>{currentCue.now === cueIndex ? 'STOP' : 'PLAY'}</Text>
+          <Text bold>{currentCue.now === cueIndex ? 'STOP' : 'PLAY'}</Text>
         </Button>
       </div>
     </article>
