@@ -1,0 +1,22 @@
+Codetta - font package from CoFonts
+https://cofonts.com/font/codetta-bold-font/
+
+This package contains 4 fonts.
+The license of each font is set by its author, not by CoFonts. Read it before you use a font,
+especially for work you are paid for.
+
+============================================================
+Public Domain / Open Font License (OFL)
+============================================================
+Fonts: Codetta Bold Font, Codetta Bold Italic Font, Codetta Italic Font, Codetta Regular Font
+Designer: Ulrich Proeller
+License on CoFonts: https://cofonts.com/license/public-domain-open-font-license-ofl/
+Copyright (from the font files): Copyright (c) 2017 by PROSA GmbH. All rights reserved.
+License notice (from the font files): This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL. This Font Software is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software.
+License URL (from the font files): http://www.adobe.com/type/legal.html
+Font pages:
+  Codetta Bold Font - https://cofonts.com/font/codetta-bold-font/
+  Codetta Bold Italic Font - https://cofonts.com/font/codetta-bold-italic-font/
+  Codetta Italic Font - https://cofonts.com/font/codetta-italic-font/
+  Codetta Regular Font - https://cofonts.com/font/codetta-regular-font/
+

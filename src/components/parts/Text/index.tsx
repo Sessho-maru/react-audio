@@ -53,6 +53,7 @@ const styles = {
     base: {
       fontSize: 'inherit',
       lineHeight: 'inherit',
+      fontFamily: 'default'
     },
     variants: {
       type: {
@@ -66,7 +67,7 @@ const styles = {
         label: {
           color: 'app.label',
           fontStyle: 'italic',
-          fontFamily: 'ui-monospace',
+          fontFamily: 'label'
         },
       },
       size: {
