@@ -15,7 +15,7 @@ export const PlayerProvider = ({ children }: { children: ReactNode }) => {
   const updateCue = (cue: Cue) => setCurrentCue({ ...cue });
   const updateIsNowPlaying = (boolean: boolean) => setIsNowPlaying(boolean);
 
-  const { filesRef, nowAudioRef, nowMetadataRef, metadataList, add, reset, inputProps } = useMusicLibrary({
+  const { filesRef, nowAudioRef, metadataList, nowMetadata, updateNowMetadata,add, reset, inputProps } = useMusicLibrary({
     currentCue,
     isNowPlaying,
     updateCue,
@@ -39,7 +39,7 @@ export const PlayerProvider = ({ children }: { children: ReactNode }) => {
       return;
     }
 
-    nowMetadataRef.current = await parseBlob(filesRef.current[now]);
+    updateNowMetadata(await parseBlob(filesRef.current[now]));
 
     nowAudioRef.current.src = URL.createObjectURL(filesRef.current[now]);
     nowAudioRef.current.play();
@@ -114,7 +114,7 @@ export const PlayerProvider = ({ children }: { children: ReactNode }) => {
       value={{
         currentCue,
         isNowPlaying,
-        nowMetadata: nowMetadataRef.current,
+        nowMetadata,
         metadataList,
         updateIsNowPlaying,
         togglePlayback,

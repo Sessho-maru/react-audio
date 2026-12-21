@@ -1,27 +1,28 @@
 import { css } from '@styled-system/css';
 import { usePlayer } from '@/hooks/usePlayer';
 import PlaybackButton from '@/components/composites/PlaybackButton';
+import Flex from '@/components/parts/Flex';
+import NowPlaying from '@/components/composites/NowPlaying';
 
 const Control = () => {
-  const { togglePlayback } = usePlayer();
+  const { togglePlayback, nowMetadata } = usePlayer();
 
   return (
-    <div className={styles.root}>
+    <Flex css={styles.root} align='center' gap='lg'>
       <PlaybackButton
         onTogglePlayback={() => {
           togglePlayback();
         }}
       />
-    </div>
+      <NowPlaying metadata={nowMetadata}/>
+    </Flex>
   );
 };
 
 const styles = {
-  root: css({
+  root: css.raw({
     borderBottom: 'border.default',
     paddingInline: 'inset.xs',
-    display: 'flex',
-    alignItems: 'center',
     height: 'full',
   }),
 };

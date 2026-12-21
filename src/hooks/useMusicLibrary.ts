@@ -11,12 +11,14 @@ type Props = {
 
 export const useMusicLibrary = ({ currentCue, isNowPlaying, updateCue, updateIsNowPlaying }: Props) => {
   const [metadataList, setMetadataList] = useState<IAudioMetadata[]>([]);
+  const [nowMetadata, setNowMetadata] = useState<IAudioMetadata | null>(null);
 
   const filesRef = useRef<File[]>([]);
   const nowAudioRef = useRef<HTMLAudioElement>(new Audio());
-  const nowMetadataRef = useRef<IAudioMetadata | null>(null);
   
   const inputRef = useRef<HTMLInputElement>(null);
+
+  const updateNowMetadata = (metadata: IAudioMetadata) => setNowMetadata(metadata);
 
   const onReset = () => {
     if (isNowPlaying) {
@@ -25,17 +27,11 @@ export const useMusicLibrary = ({ currentCue, isNowPlaying, updateCue, updateIsN
 
     filesRef.current = [];
     nowAudioRef.current.src = '';
-    nowMetadataRef.current = null;
-
+    
+    setNowMetadata(null);
     setMetadataList([]);
     updateIsNowPlaying(false);
     updateCue({ now: -1, next: -1 });
-  };
-
-  const prepareInitial = async () => {
-    nowMetadataRef.current = await parseBlob(filesRef.current[0]);
-    nowAudioRef.current.src = URL.createObjectURL(filesRef.current[0]);
-    setMetadataList([nowMetadataRef.current]);
   };
 
   const updateList = async () => {
@@ -60,18 +56,15 @@ export const useMusicLibrary = ({ currentCue, isNowPlaying, updateCue, updateIsN
   };
 
   const processFiles = async () => {
-    if (nowMetadataRef.current === null) {
-      await prepareInitial();
-    }
-
     await updateList();
   };
 
   return {
     filesRef,
     nowAudioRef,
-    nowMetadataRef,
     metadataList,
+    nowMetadata,
+    updateNowMetadata,
     add: () => inputRef.current?.click(),
     reset: onReset,
     inputProps: {
