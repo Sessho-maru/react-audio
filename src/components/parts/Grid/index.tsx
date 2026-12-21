@@ -24,9 +24,6 @@ const Grid = ({ children, gridSize }: Props) => {
 const styles = {
   item: cva({
     base: {
-      boxSizing: 'border-box',
-      minWidth: '0',
-      flexShrink: 0,
       paddingInline: 'inset.sm',
     },
     variants: {

@@ -66,7 +66,7 @@ const styles = {
         label: {
           color: 'app.label',
           fontStyle: 'italic',
-          fontFamily: 'monospace',
+          fontFamily: 'ui-monospace',
         },
       },
       size: {
