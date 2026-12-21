@@ -35,15 +35,15 @@ export const useMusicLibrary = ({ currentCue, isNowPlaying, updateCue, updateIsN
   const prepareInitial = async () => {
     nowMetadataRef.current = await parseBlob(filesRef.current[0]);
     nowAudioRef.current.src = URL.createObjectURL(filesRef.current[0]);
-    updateCue({ now: -1, next: -1 });
+    setMetadataList([nowMetadataRef.current]);
   };
 
-  const prepareList = async () => {
+  const updateList = async () => {
     const parsedList = await Promise.all(
-      filesRef.current.slice(1).map(async (file) => await parseBlob(file))
+      filesRef.current.slice(metadataList.length).map(async (file) => await parseBlob(file))
     );
     
-    setMetadataList([nowMetadataRef.current!, ...parsedList]);
+    setMetadataList([...metadataList, ...parsedList]);
   }
 
   const handleChange = async (event: ChangeEvent<HTMLInputElement>) => {
@@ -60,17 +60,17 @@ export const useMusicLibrary = ({ currentCue, isNowPlaying, updateCue, updateIsN
   };
 
   const processFiles = async () => {
-    if (currentCue.now === -1) {
+    if (nowMetadataRef.current === null) {
       await prepareInitial();
     }
 
-    await prepareList();
+    await updateList();
   };
 
   return {
     filesRef,
     nowAudioRef,
-    nowMetadata: nowMetadataRef.current,
+    nowMetadataRef,
     metadataList,
     add: () => inputRef.current?.click(),
     reset: onReset,
