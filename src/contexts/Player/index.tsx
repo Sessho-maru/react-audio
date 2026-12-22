@@ -58,12 +58,12 @@ export const PlayerProvider = ({ children }: { children: ReactNode }) => {
   const cueNext = (timeElapsed: number = 0) => {
     clearTimeout(timeoutRef.current);
 
-    if (currentCue.next > filesRef.current.length - 1 || currentCue.next === 0) {
-      return;
-    }
-
     timeoutRef.current = setTimeout(
       () => {
+        if (currentCue.next > filesRef.current.length - 1) {
+          Stop();
+        }
+
         switch (true) {
           case isRepeat: {
             break;
@@ -106,9 +106,7 @@ export const PlayerProvider = ({ children }: { children: ReactNode }) => {
   const Stop = () => {
     nowAudioRef.current.pause();
     nowAudioRef.current.src = '';
-
     setIsNowPlaying(false);
-    updateCue({ now: -1, next: -1 });
   }
 
   return (
