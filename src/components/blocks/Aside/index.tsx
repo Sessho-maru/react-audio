@@ -4,7 +4,7 @@ import { css } from '@styled-system/css';
 
 type Props = {
   updateGridSize: (size: GridSize) => void;
-}
+};
 
 const Aside = ({ updateGridSize }: Props) => (
   <div className={styles.root}>

@@ -3,10 +3,7 @@ import { css, cva, cx } from '@styled-system/css';
 import type { SpacingToken, SystemStyleObject } from '@styled-system/types';
 import { token } from '@styled-system/tokens';
 
-type GapToken =
-  Extract<SpacingToken, `gap.${string}`> extends `gap.${infer Name}`
-    ? Name
-    : never;
+type GapToken = Extract<SpacingToken, `gap.${string}`> extends `gap.${infer Name}` ? Name : never;
 
 type Gap = number | GapToken;
 

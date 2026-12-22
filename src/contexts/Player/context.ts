@@ -16,7 +16,7 @@ export type PlayerContextValue = {
   updateIsNowPlaying: (boolean: boolean) => void;
   updateIsRepeat: (boolean: boolean) => void;
   togglePlayback: () => void;
-  Stop: () => void;
+  stop: () => void;
   add: () => void;
   reset: () => void;
 };

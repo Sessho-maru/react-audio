@@ -36,7 +36,15 @@ const Text = (props: Props) => {
       );
     }
     default: {
-      const { type = 'paragraph', size, ellipsis, bold, css: cssProp, className, ...nativeProps } = props;
+      const {
+        type = 'paragraph',
+        size,
+        ellipsis,
+        bold,
+        css: cssProp,
+        className,
+        ...nativeProps
+      } = props;
 
       return (
         <p
@@ -53,7 +61,7 @@ const styles = {
     base: {
       fontSize: 'inherit',
       lineHeight: 'inherit',
-      fontFamily: 'default'
+      fontFamily: 'default',
     },
     variants: {
       type: {
@@ -67,7 +75,7 @@ const styles = {
         label: {
           color: 'app.label',
           fontStyle: 'italic',
-          fontFamily: 'label'
+          fontFamily: 'label',
         },
       },
       size: {

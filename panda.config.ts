@@ -1,7 +1,5 @@
 import { defineConfig } from '@pandacss/dev';
 
-
-
 export default defineConfig({
   presets: ['@pandacss/preset-base', '@pandacss/preset-panda'],
   preflight: true,
@@ -56,7 +54,7 @@ export default defineConfig({
       tokens: {
         fonts: {
           default: { value: 'Codetta, Hahmlet, ui-monospace, monospace' },
-          label: { value: 'ui-monospace' }
+          label: { value: 'ui-monospace' },
         },
         colors: {
           orange: {
@@ -66,7 +64,7 @@ export default defineConfig({
             DEFAULT: { value: '#ffab40' },
           },
           blue: {
-            DEFAULT: { value: '#039be5' }
+            DEFAULT: { value: '#039be5' },
           },
           red: {
             DEFAULT: { value: '#EF3E2F' },
@@ -84,8 +82,8 @@ export default defineConfig({
             DEFAULT: { value: '#E8E8E8' },
           },
           darkGrey: {
-            DEFAULT: { value: '#4A5565' }
-          }
+            DEFAULT: { value: '#4A5565' },
+          },
         },
         spacing: {
           inset: {
@@ -114,7 +112,7 @@ export default defineConfig({
             },
             xs: {
               value: '4px',
-            }
+            },
           },
         },
         borders: {
@@ -131,15 +129,15 @@ export default defineConfig({
         },
         radii: {
           circle: {
-            value: '999px'
+            value: '999px',
           },
           rect: {
             value: '0px',
           },
           amulet: {
-            value: '15px'
-          }
-        }
+            value: '15px',
+          },
+        },
       },
       semanticTokens: {
         colors: {

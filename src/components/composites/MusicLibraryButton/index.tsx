@@ -39,7 +39,7 @@ const MusicLibraryButton = ({ onAdd, onReset }: Props) => {
             className='waves-effect waves-light'
             data-open={isOpen}
             onClick={onAdd}
-            icon={(props) => <MusicAddIcon {...props}/>}
+            icon={(props) => <MusicAddIcon {...props} />}
             aria-label='add music'
           />
         </li>
@@ -52,7 +52,7 @@ const MusicLibraryButton = ({ onAdd, onReset }: Props) => {
             className='waves-effect waves-light'
             data-open={isOpen}
             onClick={onReset}
-            icon={(props) => <MusicResetIcon {...props}/>}
+            icon={(props) => <MusicResetIcon {...props} />}
             aria-label='reset curation'
           />
         </li>
@@ -73,7 +73,7 @@ const actionButton = {
     transitionDuration: '275ms',
     transitionTimingFunction: 'cubic-bezier(0.455,0.03,0.515,0.955)',
   },
-}
+};
 
 const styles = {
   root: css({
@@ -108,7 +108,7 @@ const styles = {
   }),
   new: css.raw({
     ...actionButton,
-  })
+  }),
 };
 
 export default MusicLibraryButton;

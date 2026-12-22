@@ -15,7 +15,16 @@ export const PlayerProvider = ({ children }: { children: ReactNode }) => {
   const updateIsRepeat = (boolean: boolean) => setIsRepeat(boolean);
   const updateIsNowPlaying = (boolean: boolean) => setIsNowPlaying(boolean);
 
-  const { filesRef, nowAudioRef, metadataList, nowMetadata, updateNowMetadata,add, reset, inputProps } = useMusicLibrary({
+  const {
+    filesRef,
+    nowAudioRef,
+    metadataList,
+    nowMetadata,
+    updateNowMetadata,
+    add,
+    reset,
+    inputProps,
+  } = useMusicLibrary({
     isNowPlaying,
     updateCue,
     updateIsNowPlaying,
@@ -41,7 +50,7 @@ export const PlayerProvider = ({ children }: { children: ReactNode }) => {
 
   const forward = async (now: number) => {
     updateNowMetadata(await parseBlob(filesRef.current[now]));
-    
+
     pausedAtRef.current = 0;
     nowAudioRef.current.src = URL.createObjectURL(filesRef.current[now]);
     nowAudioRef.current.play();
@@ -58,7 +67,7 @@ export const PlayerProvider = ({ children }: { children: ReactNode }) => {
     timeoutRef.current = setTimeout(
       () => {
         if (currentCue.next > filesRef.current.length - 1) {
-          Stop();
+          stop();
         }
 
         if (isRepeat) {
@@ -70,7 +79,9 @@ export const PlayerProvider = ({ children }: { children: ReactNode }) => {
         }
 
         setCurrentCue((prev) => ({ now: prev.next, next: prev.next + 1 }));
-    }, (nowAudioRef.current.duration - timeElapsed) * 1000);
+      },
+      (nowAudioRef.current.duration - timeElapsed) * 1000,
+    );
   };
 
   const togglePlayback = () => {
@@ -99,11 +110,11 @@ export const PlayerProvider = ({ children }: { children: ReactNode }) => {
     }
   };
 
-  const Stop = () => {
+  const stop = () => {
     nowAudioRef.current.pause();
     nowAudioRef.current.src = '';
     setIsNowPlaying(false);
-  }
+  };
 
   return (
     <PlayerContext
@@ -117,7 +128,7 @@ export const PlayerProvider = ({ children }: { children: ReactNode }) => {
         updateIsRepeat,
         togglePlayback,
         updateCue,
-        Stop,
+        stop,
         add,
         reset,
       }}

@@ -14,7 +14,7 @@ export const useMusicLibrary = ({ isNowPlaying, updateCue, updateIsNowPlaying }:
 
   const filesRef = useRef<File[]>([]);
   const nowAudioRef = useRef<HTMLAudioElement>(new Audio());
-  
+
   const inputRef = useRef<HTMLInputElement>(null);
 
   const updateNowMetadata = (metadata: IAudioMetadata) => setNowMetadata(metadata);
@@ -26,7 +26,7 @@ export const useMusicLibrary = ({ isNowPlaying, updateCue, updateIsNowPlaying }:
 
     filesRef.current = [];
     nowAudioRef.current.src = '';
-    
+
     setNowMetadata(null);
     setMetadataList([]);
     updateIsNowPlaying(false);
@@ -35,11 +35,11 @@ export const useMusicLibrary = ({ isNowPlaying, updateCue, updateIsNowPlaying }:
 
   const updateMetadataList = async () => {
     const parsedList = await Promise.all(
-      filesRef.current.slice(metadataList.length).map(async (file) => await parseBlob(file))
+      filesRef.current.slice(metadataList.length).map(async (file) => await parseBlob(file)),
     );
-    
+
     setMetadataList([...metadataList, ...parsedList]);
-  }
+  };
 
   const handleChange = async (event: ChangeEvent<HTMLInputElement>) => {
     const arr = Array.from(event.currentTarget.files ?? []);
@@ -49,7 +49,7 @@ export const useMusicLibrary = ({ isNowPlaying, updateCue, updateIsNowPlaying }:
     }
 
     filesRef.current = [...filesRef.current, ...arr];
-    
+
     await updateMetadataList();
     event.currentTarget.value = '';
   };

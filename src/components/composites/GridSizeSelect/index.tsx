@@ -11,7 +11,9 @@ type Props = {
 
 const GridSizeSelect = ({ updateGridSize }: Props) => (
   <Stack gap={'sm'}>
-    <Text type='label' size='sm'>Grid Size</Text>
+    <Text type='label' size='sm'>
+      Grid Size
+    </Text>
     <Flex as='ul' justify='space-around'>
       <li>
         <Button

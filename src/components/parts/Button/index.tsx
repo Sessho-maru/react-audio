@@ -103,7 +103,7 @@ const styles = {
         },
         destructive: {
           backgroundColor: 'app.destructive',
-        }
+        },
       },
       type: {
         circle: {
@@ -121,7 +121,7 @@ const styles = {
           paddingInline: 'inset.sm',
           minWidth: '0',
           borderRadius: 'amulet',
-        }
+        },
       },
     },
   }).raw,
@@ -146,7 +146,7 @@ const styles = {
           minWidth: '24px',
           minHeight: '24px',
         },
-      }
+      },
     },
   }).raw,
 };

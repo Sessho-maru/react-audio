@@ -14,7 +14,7 @@ type Props = {
 };
 
 const AudioCard = ({ cueIndex, metadata, gridSize }: Props) => {
-  const { currentCue, updateCue, Stop, updateIsNowPlaying, isNowPlaying } = usePlayer();
+  const { currentCue, updateCue, stop, updateIsNowPlaying, isNowPlaying } = usePlayer();
 
   const title = metadata.title?.trim() || 'Untitled';
 
@@ -22,7 +22,7 @@ const AudioCard = ({ cueIndex, metadata, gridSize }: Props) => {
 
   const handleCueInterrupt = () => {
     if (isCuePlaying()) {
-      Stop();
+      stop();
       return;
     }
 
@@ -31,18 +31,14 @@ const AudioCard = ({ cueIndex, metadata, gridSize }: Props) => {
     }
 
     updateCue({ now: cueIndex, next: cueIndex + 1 });
-  }
+  };
 
   return (
     <article className={styles.root}>
       <AlbumCover pictures={metadata.picture} alt={`${title} album cover`} />
-      {gridSize !== 6 && <AlbumTitle title={title} current={isCuePlaying()}/>}
+      {gridSize !== 6 && <AlbumTitle title={title} current={isCuePlaying()} />}
       <div className={styles.cueInterrupt} data-current={isCuePlaying()}>
-        <Button
-          priority='ghost'
-          size='md'
-          onClick={() => handleCueInterrupt()}
-        >
+        <Button priority='ghost' size='md' onClick={() => handleCueInterrupt()}>
           <Text bold>{currentCue.now === cueIndex ? 'STOP' : 'PLAY'}</Text>
         </Button>
       </div>

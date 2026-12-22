@@ -13,7 +13,7 @@ const Grid = ({ children, gridSize }: Props) => {
   return (
     !!children && (
       <Flex as='ul' align='flex-start' wrap>
-        {children.map(item => (
+        {children.map((item) => (
           <li className={styles.item({ gridSize })}>{item}</li>
         ))}
       </Flex>

@@ -10,7 +10,7 @@ type Props = {
 const Curation = ({ metadataList, gridSize }: Props) => (
   <Grid gridSize={gridSize}>
     {metadataList.map((metadata, index) => (
-      <AudioCard cueIndex={index} metadata={metadata} gridSize={gridSize}/>
+      <AudioCard cueIndex={index} metadata={metadata} gridSize={gridSize} />
     ))}
   </Grid>
 );

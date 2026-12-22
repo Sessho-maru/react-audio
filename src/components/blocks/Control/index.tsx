@@ -14,7 +14,7 @@ const Control = () => {
           togglePlayback();
         }}
       />
-      <NowPlaying metadata={nowMetadata}/>
+      <NowPlaying metadata={nowMetadata} />
     </Flex>
   );
 };
