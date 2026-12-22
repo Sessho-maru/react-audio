@@ -49,9 +49,9 @@ export const useMusicLibrary = ({ isNowPlaying, updateCue, updateIsNowPlaying }:
     }
 
     filesRef.current = [...filesRef.current, ...arr];
+    event.currentTarget.value = '';
 
     await updateMetadataList();
-    event.currentTarget.value = '';
   };
 
   return {

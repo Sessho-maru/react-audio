@@ -54,10 +54,9 @@ export const PlayerProvider = ({ children }: { children: ReactNode }) => {
   }, [currentCue]);
 
   const forward = async (now: number) => {
-    updateNowMetadata(await parseBlob(filesRef.current[now]));
-
     nowAudioRef.current.src = URL.createObjectURL(filesRef.current[now]);
     nowAudioRef.current.play();
+    updateNowMetadata(await parseBlob(filesRef.current[now]));
   };
 
   const togglePlayback = () => {
@@ -83,8 +82,11 @@ export const PlayerProvider = ({ children }: { children: ReactNode }) => {
 
   const stop = () => {
     nowAudioRef.current.pause();
-    nowAudioRef.current.src = '';
+    nowAudioRef.current.removeAttribute('src');
+    nowAudioRef.current.load();
+    
     setIsNowPlaying(false);
+    updateCue({ now: -1, next: -1 }); 
   };
 
   return (
