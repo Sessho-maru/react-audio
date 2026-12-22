@@ -37,18 +37,14 @@ export const PlayerProvider = ({ children }: { children: ReactNode }) => {
     if (isNowPlaying) {
       cueNext(nowAudioRef.current.currentTime);
     }
-  }, [metadataList]);
+  }, [metadataList, isRepeat]);
 
   const forward = async (now: number) => {
-    if (pausedAtRef.current !== 0) {
-      return;
-    }
-
     updateNowMetadata(await parseBlob(filesRef.current[now]));
-
+    
+    pausedAtRef.current = 0;
     nowAudioRef.current.src = URL.createObjectURL(filesRef.current[now]);
     nowAudioRef.current.play();
-    pausedAtRef.current = 0;
 
     await new Promise<void>((resolve) => setTimeout(resolve, 100));
 
@@ -57,6 +53,7 @@ export const PlayerProvider = ({ children }: { children: ReactNode }) => {
 
   const cueNext = (timeElapsed: number = 0) => {
     clearTimeout(timeoutRef.current);
+    pausedAtRef.current = 0;
 
     timeoutRef.current = setTimeout(
       () => {
@@ -64,17 +61,16 @@ export const PlayerProvider = ({ children }: { children: ReactNode }) => {
           Stop();
         }
 
-        switch (true) {
-          case isRepeat: {
-            break;
-          }
-          default: {
-            pausedAtRef.current = 0;
-            setCurrentCue((prev) => ({ now: prev.next, next: prev.next + 1 }));
-            break;
-          }
+        if (isRepeat) {
+          nowAudioRef.current.currentTime = 0;
+          nowAudioRef.current.play();
+          cueNext();
+
+          return;
         }
-      }, (nowAudioRef.current.duration - timeElapsed) * 1000 / 20);
+
+        setCurrentCue((prev) => ({ now: prev.next, next: prev.next + 1 }));
+    }, (nowAudioRef.current.duration - timeElapsed) * 1000);
   };
 
   const togglePlayback = () => {
@@ -113,8 +109,8 @@ export const PlayerProvider = ({ children }: { children: ReactNode }) => {
     <PlayerContext
       value={{
         currentCue,
-        isNowPlaying,
         isRepeat,
+        isNowPlaying,
         nowMetadata,
         metadataList,
         updateIsNowPlaying,
