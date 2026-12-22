@@ -16,7 +16,6 @@ export const PlayerProvider = ({ children }: { children: ReactNode }) => {
   const updateIsNowPlaying = (boolean: boolean) => setIsNowPlaying(boolean);
 
   const { filesRef, nowAudioRef, metadataList, nowMetadata, updateNowMetadata,add, reset, inputProps } = useMusicLibrary({
-    currentCue,
     isNowPlaying,
     updateCue,
     updateIsNowPlaying,
@@ -33,6 +32,12 @@ export const PlayerProvider = ({ children }: { children: ReactNode }) => {
       forward(currentCue.now);
     }
   }, [currentCue]);
+
+  useEffect(() => {
+    if (isNowPlaying) {
+      cueNext(nowAudioRef.current.currentTime);
+    }
+  }, [metadataList]);
 
   const forward = async (now: number) => {
     if (pausedAtRef.current !== 0) {
@@ -69,7 +74,7 @@ export const PlayerProvider = ({ children }: { children: ReactNode }) => {
             break;
           }
         }
-      }, (nowAudioRef.current.duration - timeElapsed) * 1000);
+      }, (nowAudioRef.current.duration - timeElapsed) * 1000 / 20);
   };
 
   const togglePlayback = () => {

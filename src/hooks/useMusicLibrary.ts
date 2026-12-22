@@ -3,13 +3,12 @@ import { parseBlob, type IAudioMetadata } from 'music-metadata';
 import type { Cue } from '@/contexts/Player/context';
 
 type Props = {
-  currentCue: Cue;
   isNowPlaying: boolean;
   updateCue: (cue: Cue) => void;
   updateIsNowPlaying: (boolean: boolean) => void;
 };
 
-export const useMusicLibrary = ({ currentCue, isNowPlaying, updateCue, updateIsNowPlaying }: Props) => {
+export const useMusicLibrary = ({ isNowPlaying, updateCue, updateIsNowPlaying }: Props) => {
   const [metadataList, setMetadataList] = useState<IAudioMetadata[]>([]);
   const [nowMetadata, setNowMetadata] = useState<IAudioMetadata | null>(null);
 
@@ -34,7 +33,7 @@ export const useMusicLibrary = ({ currentCue, isNowPlaying, updateCue, updateIsN
     updateCue({ now: -1, next: -1 });
   };
 
-  const updateList = async () => {
+  const updateMetadataList = async () => {
     const parsedList = await Promise.all(
       filesRef.current.slice(metadataList.length).map(async (file) => await parseBlob(file))
     );
@@ -51,12 +50,8 @@ export const useMusicLibrary = ({ currentCue, isNowPlaying, updateCue, updateIsN
 
     filesRef.current = [...filesRef.current, ...arr];
     
-    await processFiles();
+    await updateMetadataList();
     event.currentTarget.value = '';
-  };
-
-  const processFiles = async () => {
-    await updateList();
   };
 
   return {
