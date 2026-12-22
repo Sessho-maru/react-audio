@@ -28,14 +28,14 @@ export const PlayerProvider = ({ children }: { children: ReactNode }) => {
   });
 
   useEffect(() => {
+    nowAudioRef.current.loop = isRepeat;
+  }, [isRepeat]);
+
+  useEffect(() => {
     if (isNowPlaying) {
       forward(currentCue.now);
     }
   }, [currentCue]);
-
-  useEffect(() => {
-    nowAudioRef.current.loop = isRepeat;
-  }, [isRepeat]);
 
   useEffect(() => {
     const audio = nowAudioRef.current;

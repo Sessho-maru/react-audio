@@ -13,9 +13,8 @@ export const useMusicLibrary = ({ isNowPlaying, updateCue, updateIsNowPlaying }:
   const [nowMetadata, setNowMetadata] = useState<IAudioMetadata | null>(null);
 
   const filesRef = useRef<File[]>([]);
-  const nowAudioRef = useRef<HTMLAudioElement>(new Audio());
-
   const inputRef = useRef<HTMLInputElement>(null);
+  const nowAudioRef = useRef<HTMLAudioElement>(new Audio());
 
   const updateNowMetadata = (metadata: IAudioMetadata) => setNowMetadata(metadata);
 
