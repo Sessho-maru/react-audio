@@ -5,13 +5,10 @@ import Button from '@/components/parts/Button';
 import MusicLibraryIcon from '@/components/parts/Icons/MusicLibraryIcon';
 import MusicAddIcon from '@/components/parts/Icons/MusicLibraryIcon/MusicAddIcon';
 import MusicResetIcon from '@/components/parts/Icons/MusicLibraryIcon/MusicResetIcon';
+import { usePlayer } from '@/hooks/usePlayer';
 
-type Props = {
-  onAdd?: () => void;
-  onReset?: () => void;
-};
-
-const MusicLibraryButton = ({ onAdd, onReset }: Props) => {
+const MusicLibraryButton = () => {
+  const { add, reset } = usePlayer();
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -38,7 +35,7 @@ const MusicLibraryButton = ({ onAdd, onReset }: Props) => {
             css={styles.add}
             className='waves-effect waves-light'
             data-open={isOpen}
-            onClick={onAdd}
+            onClick={add}
             icon={(props) => <MusicAddIcon {...props} />}
             aria-label='add music'
           />
@@ -51,7 +48,7 @@ const MusicLibraryButton = ({ onAdd, onReset }: Props) => {
             css={styles.new}
             className='waves-effect waves-light'
             data-open={isOpen}
-            onClick={onReset}
+            onClick={reset}
             icon={(props) => <MusicResetIcon {...props} />}
             aria-label='reset curation'
           />

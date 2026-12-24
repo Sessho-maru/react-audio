@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { PlayerContext, type Cue } from './context';
 import { useMusicLibrary } from '@/hooks/useMusicLibrary';
 import { parseBlob } from 'music-metadata';
@@ -80,14 +80,18 @@ export const PlayerProvider = ({ children }: { children: ReactNode }) => {
     }
   };
 
-  const stop = () => {
+  const play = useCallback((cardIndex: number) => {
+    setIsNowPlaying(true);
+    setCurrentCue({ now: cardIndex, next: cardIndex + 1 })
+  }, []);
+
+  const stop = useCallback(() => {
     nowAudioRef.current.pause();
     nowAudioRef.current.removeAttribute('src');
     nowAudioRef.current.load();
-    
     setIsNowPlaying(false);
-    updateCue({ now: -1, next: -1 }); 
-  };
+    setCurrentCue({ now: -1, next: -1 }); 
+  }, [nowAudioRef]);
 
   return (
     <PlayerContext
@@ -101,6 +105,7 @@ export const PlayerProvider = ({ children }: { children: ReactNode }) => {
         updateIsRepeat,
         togglePlayback,
         updateCue,
+        play,
         stop,
         add,
         reset,

@@ -4,42 +4,28 @@ import AlbumCover from '@/components/composites/AudioCard/AlbumCover';
 import Text from '@/components/parts/Text';
 import Button from '@/components/parts/Button';
 import type { GridSize } from '@/components/parts/Grid';
-import { usePlayer } from '@/hooks/usePlayer';
 import AlbumTitle from './AlbumTitle';
+import { memo } from 'react';
 
 type Props = {
   cueIndex: number;
+  isCurrent: boolean;
+  onPlay: (cardIndex: number) => void;
+  onStop: () => void;
   metadata: ICommonTagsResult;
   gridSize: GridSize;
 };
 
-const AudioCard = ({ cueIndex, metadata, gridSize }: Props) => {
-  const { currentCue, updateCue, stop, updateIsNowPlaying, isNowPlaying } = usePlayer();
-
+const AudioCard = ({ isCurrent, cueIndex, metadata, onPlay, onStop, gridSize }: Props) => {
   const title = metadata.title?.trim() || 'Untitled';
-
-  const isCuePlaying = () => cueIndex === currentCue.now;
-
-  const handleCueInterrupt = () => {
-    if (isCuePlaying()) {
-      stop();
-      return;
-    }
-
-    if (!isNowPlaying) {
-      updateIsNowPlaying(true);
-    }
-
-    updateCue({ now: cueIndex, next: cueIndex + 1 });
-  };
 
   return (
     <article className={styles.root}>
       <AlbumCover pictures={metadata.picture} alt={`${title} album cover`} />
-      {gridSize !== 6 && <AlbumTitle title={title} current={isCuePlaying()} />}
-      <div className={styles.cueInterrupt} data-current={isCuePlaying()}>
-        <Button priority='ghost' size='md' onClick={() => handleCueInterrupt()}>
-          <Text bold>{currentCue.now === cueIndex ? 'STOP' : 'PLAY'}</Text>
+      {gridSize !== 6 && <AlbumTitle title={title} current={isCurrent} />}
+      <div className={styles.cueInterrupt} data-current={isCurrent}>
+        <Button priority='ghost' size='md' onClick={() => (isCurrent ? onStop() : onPlay(cueIndex))}>
+          <Text bold>{isCurrent ? 'STOP' : 'PLAY'}</Text>
         </Button>
       </div>
     </article>
@@ -70,4 +56,4 @@ const styles = {
   }),
 };
 
-export default AudioCard;
+export default memo(AudioCard);
