@@ -3,12 +3,12 @@ import GridSizeSelect from '@/components/composites/GridSizeSelect';
 import { css } from '@styled-system/css';
 
 type Props = {
-  updateGridSize: (size: GridSize) => void;
+  onUpdateGridSize: (size: GridSize) => void;
 };
 
-const Aside = ({ updateGridSize }: Props) => (
+const Aside = ({ onUpdateGridSize }: Props) => (
   <div className={styles.root}>
-    <GridSizeSelect updateGridSize={updateGridSize} />
+    <GridSizeSelect onUpdateGridSize={onUpdateGridSize} />
   </div>
 );
 

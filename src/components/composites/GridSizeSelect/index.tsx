@@ -6,10 +6,10 @@ import type { GridSize } from '@/components/parts/Grid';
 import Stack from '@/components/parts/Stack';
 
 type Props = {
-  updateGridSize: (size: GridSize) => void;
+  onUpdateGridSize: (size: GridSize) => void;
 };
 
-const GridSizeSelect = ({ updateGridSize }: Props) => (
+const GridSizeSelect = ({ onUpdateGridSize }: Props) => (
   <Stack gap={'sm'}>
     <Text type='label' size='sm'>
       Grid Size
@@ -22,7 +22,7 @@ const GridSizeSelect = ({ updateGridSize }: Props) => (
           type='amulet'
           css={styles.item}
           aria-label='show curation on 3 columns'
-          onClick={() => updateGridSize(3)}
+          onClick={() => onUpdateGridSize(3)}
         >
           3
         </Button>
@@ -34,7 +34,7 @@ const GridSizeSelect = ({ updateGridSize }: Props) => (
           type='amulet'
           css={styles.item}
           aria-label='show curation on 4 columns'
-          onClick={() => updateGridSize(4)}
+          onClick={() => onUpdateGridSize(4)}
         >
           4
         </Button>
@@ -46,7 +46,7 @@ const GridSizeSelect = ({ updateGridSize }: Props) => (
           type='amulet'
           css={styles.item}
           aria-label='show curation on 6 columns'
-          onClick={() => updateGridSize(6)}
+          onClick={() => onUpdateGridSize(6)}
         >
           6
         </Button>

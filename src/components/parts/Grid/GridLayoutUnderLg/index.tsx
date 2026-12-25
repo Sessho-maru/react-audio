@@ -1,10 +1,6 @@
-import { useSyncExternalStore } from 'react';
+import { useSyncExternalStore, type ReactNode } from 'react';
 import { token } from '@styled-system/tokens';
-
-type BreakpointValues<T> = {
-  base: T;
-  lgDown: T;
-};
+import type { GridSize } from '@/components/parts/Grid';
 
 const query = `(width < ${token('breakpoints.lg')})`;
 
@@ -17,8 +13,16 @@ const subscribe = (onChange: () => void) => {
   return () => media.removeEventListener('change', onChange);
 };
 
-export const useBreakpointValue = <const T>({ base, lgDown }: BreakpointValues<T>): T => {
+type Props = {
+  current: GridSize;
+  force: GridSize;
+  children: (gridSize: GridSize) => ReactNode;
+};
+
+const GridLayoutUnderLg = ({ current, force, children }: Props) => {
   const isLgDown = useSyncExternalStore(subscribe, getSnapshot);
 
-  return isLgDown ? lgDown : base;
+  return children(isLgDown ? force : current);
 };
+
+export default GridLayoutUnderLg;
