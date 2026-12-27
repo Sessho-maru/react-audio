@@ -7,20 +7,20 @@ type Props = {
 };
 
 const Curation = ({ gridSize }: Props) => {
-  const { metadataList, currentCue, play, stop } = usePlayer();
+  const { tracks, currentCue, play, stop } = usePlayer();
 
-  if (metadataList.length === 0) return null;
+  if (tracks.length === 0) return null;
 
   return (
     <Grid gridSize={gridSize}>
-      {metadataList.map(({ common }, index) => (
+      {tracks.map(({ metadata }, index) => (
         <AudioCard
           key={index}
           cueIndex={index}
           isCurrent={currentCue.now === index}
           onPlay={play}
           onStop={stop}
-          metadata={common}
+          metadata={metadata.common}
           gridSize={gridSize}
         />
       ))}

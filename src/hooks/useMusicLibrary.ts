@@ -1,6 +1,6 @@
 import { useRef, useState, type ChangeEvent } from 'react';
-import { parseBlob, type IAudioMetadata } from 'music-metadata';
-import type { Cue } from '@/contexts/Player/context';
+import { parseBlob } from 'music-metadata';
+import type { Cue, Track } from '@/contexts/Player/context';
 
 type Props = {
   isNowPlaying: boolean;
@@ -9,35 +9,23 @@ type Props = {
 };
 
 export const useMusicLibrary = ({ isNowPlaying, updateCue, updateIsNowPlaying }: Props) => {
-  const [metadataList, setMetadataList] = useState<IAudioMetadata[]>([]);
-  const [nowMetadata, setNowMetadata] = useState<IAudioMetadata | null>(null);
+  const [tracks, setTracks] = useState<Track[]>([]);
 
-  const filesRef = useRef<File[]>([]);
   const inputRef = useRef<HTMLInputElement>(null);
   const nowAudioRef = useRef<HTMLAudioElement>(new Audio());
-
-  const updateNowMetadata = (metadata: IAudioMetadata) => setNowMetadata(metadata);
+  const generationRef = useRef(0);
 
   const onReset = () => {
     if (isNowPlaying) {
       nowAudioRef.current.pause();
     }
 
-    filesRef.current = [];
+    generationRef.current++;
     nowAudioRef.current.src = '';
 
-    setNowMetadata(null);
-    setMetadataList([]);
+    setTracks([]);
     updateIsNowPlaying(false);
     updateCue({ now: -1, next: -1 });
-  };
-
-  const updateMetadataList = async () => {
-    const parsedList = await Promise.all(
-      filesRef.current.slice(metadataList.length).map(async (file) => await parseBlob(file)),
-    );
-
-    setMetadataList([...metadataList, ...parsedList]);
   };
 
   const handleChange = async (event: ChangeEvent<HTMLInputElement>) => {
@@ -47,18 +35,30 @@ export const useMusicLibrary = ({ isNowPlaying, updateCue, updateIsNowPlaying }:
       return;
     }
 
-    filesRef.current = [...filesRef.current, ...arr];
     event.currentTarget.value = '';
 
-    await updateMetadataList();
+    // TODO(bench): 테스트용으로 같은 파일 목록을 10배로 추가. 측정 끝나면 되돌릴 것
+    const files = Array.from({ length: 10 }, () => arr).flat();
+
+    const generation = generationRef.current;
+    const added = await Promise.all(
+      files.map(async (file): Promise<Track> => ({
+        id: crypto.randomUUID(),
+        file,
+        metadata: await parseBlob(file),
+      })),
+    );
+
+    if (generation !== generationRef.current) {
+      return;
+    }
+
+    setTracks((prev) => [...prev, ...added]);
   };
 
   return {
-    filesRef,
     nowAudioRef,
-    metadataList,
-    nowMetadata,
-    updateNowMetadata,
+    tracks,
     add: () => inputRef.current?.click(),
     reset: onReset,
     inputProps: {

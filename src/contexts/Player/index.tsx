@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { PlayerContext, type Cue } from './context';
 import { useMusicLibrary } from '@/hooks/useMusicLibrary';
-import { parseBlob } from 'music-metadata';
 
 export const PlayerProvider = ({ children }: { children: ReactNode }) => {
   const [currentCue, setCurrentCue] = useState<Cue>({ now: -1, next: -1 });
@@ -12,20 +11,13 @@ export const PlayerProvider = ({ children }: { children: ReactNode }) => {
   const updateIsRepeat = (boolean: boolean) => setIsRepeat(boolean);
   const updateIsNowPlaying = (boolean: boolean) => setIsNowPlaying(boolean);
 
-  const {
-    filesRef,
-    nowAudioRef,
-    metadataList,
-    nowMetadata,
-    updateNowMetadata,
-    add,
-    reset,
-    inputProps,
-  } = useMusicLibrary({
+  const { nowAudioRef, tracks, add, reset, inputProps } = useMusicLibrary({
     isNowPlaying,
     updateCue,
     updateIsNowPlaying,
   });
+
+  const nowTrack = tracks[currentCue.now] ?? null;
 
   useEffect(() => {
     nowAudioRef.current.loop = isRepeat;
@@ -41,7 +33,7 @@ export const PlayerProvider = ({ children }: { children: ReactNode }) => {
     const audio = nowAudioRef.current;
 
     const handleEnded = () => {
-      if (currentCue.next > filesRef.current.length - 1) {
+      if (currentCue.next > tracks.length - 1) {
         stop();
         return;
       }
@@ -51,12 +43,11 @@ export const PlayerProvider = ({ children }: { children: ReactNode }) => {
 
     audio.addEventListener('ended', handleEnded);
     return () => audio.removeEventListener('ended', handleEnded);
-  }, [currentCue]);
+  }, [currentCue, tracks.length]); // 재생 중에 곡이 추가되면 마지막 곡 판정도 새 길이로
 
-  const forward = async (now: number) => {
-    nowAudioRef.current.src = URL.createObjectURL(filesRef.current[now]);
+  const forward = (now: number) => {
+    nowAudioRef.current.src = URL.createObjectURL(tracks[now].file);
     nowAudioRef.current.play();
-    updateNowMetadata(await parseBlob(filesRef.current[now]));
   };
 
   const togglePlayback = () => {
@@ -99,8 +90,8 @@ export const PlayerProvider = ({ children }: { children: ReactNode }) => {
         currentCue,
         isRepeat,
         isNowPlaying,
-        nowMetadata,
-        metadataList,
+        tracks,
+        nowTrack,
         updateIsNowPlaying,
         updateIsRepeat,
         togglePlayback,

@@ -5,7 +5,7 @@ import Flex from '@/components/parts/Flex';
 import NowPlaying from '@/components/composites/NowPlaying';
 
 const Control = () => {
-  const { togglePlayback, nowMetadata } = usePlayer();
+  const { togglePlayback, nowTrack } = usePlayer();
 
   return (
     <Flex css={styles.root} align='center' gap='lg'>
@@ -14,7 +14,7 @@ const Control = () => {
           togglePlayback();
         }}
       />
-      <NowPlaying metadata={nowMetadata} />
+      <NowPlaying metadata={nowTrack?.metadata ?? null} />
     </Flex>
   );
 };

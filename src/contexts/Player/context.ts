@@ -6,12 +6,18 @@ export type Cue = {
   next: number;
 };
 
+export type Track = {
+  id: string;
+  file: File;
+  metadata: IAudioMetadata;
+};
+
 export type PlayerContextValue = {
   currentCue: Cue;
   isNowPlaying: boolean;
   isRepeat: boolean;
-  nowMetadata: IAudioMetadata | null;
-  metadataList: IAudioMetadata[];
+  tracks: Track[];
+  nowTrack: Track | null;
   updateCue: (cue: Cue) => void;
   updateIsNowPlaying: (boolean: boolean) => void;
   updateIsRepeat: (boolean: boolean) => void;
