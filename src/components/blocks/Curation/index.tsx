@@ -14,10 +14,18 @@ const Curation = ({ gridSize }: Props) => {
   return (
     <Grid gridSize={gridSize}>
       {metadataList.map(({ common }, index) => (
-        <AudioCard key={index} cueIndex={index} isCurrent={currentCue.now === index} onPlay={play} onStop={stop} metadata={common} gridSize={gridSize} />
+        <AudioCard
+          key={index}
+          cueIndex={index}
+          isCurrent={currentCue.now === index}
+          onPlay={play}
+          onStop={stop}
+          metadata={common}
+          gridSize={gridSize}
+        />
       ))}
     </Grid>
   );
-}
+};
 
 export default Curation;

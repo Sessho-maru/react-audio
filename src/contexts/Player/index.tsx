@@ -82,7 +82,7 @@ export const PlayerProvider = ({ children }: { children: ReactNode }) => {
 
   const play = useCallback((cardIndex: number) => {
     setIsNowPlaying(true);
-    setCurrentCue({ now: cardIndex, next: cardIndex + 1 })
+    setCurrentCue({ now: cardIndex, next: cardIndex + 1 });
   }, []);
 
   const stop = useCallback(() => {
@@ -90,7 +90,7 @@ export const PlayerProvider = ({ children }: { children: ReactNode }) => {
     nowAudioRef.current.removeAttribute('src');
     nowAudioRef.current.load();
     setIsNowPlaying(false);
-    setCurrentCue({ now: -1, next: -1 }); 
+    setCurrentCue({ now: -1, next: -1 });
   }, [nowAudioRef]);
 
   return (

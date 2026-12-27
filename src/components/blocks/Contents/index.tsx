@@ -11,10 +11,7 @@ type Props = {
 const Contents = ({ gridSize }: Props) => (
   <div className={styles.root}>
     <Routes>
-      <Route
-        path='/'
-        element={<Curation gridSize={gridSize} />}
-      />
+      <Route path='/' element={<Curation gridSize={gridSize} />} />
     </Routes>
     <MusicLibraryButton />
   </div>
