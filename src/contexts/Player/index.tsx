@@ -1,23 +1,23 @@
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
-import { PlayerContext, type Cue } from './context';
+import { PlayerContext } from './context';
 import { useMusicLibrary } from '@/hooks/useMusicLibrary';
 
 export const PlayerProvider = ({ children }: { children: ReactNode }) => {
-  const [currentCue, setCurrentCue] = useState<Cue>({ now: -1, next: -1 });
+  const [nowIndex, setNowIndex] = useState<number>(-1);
   const [isRepeat, setIsRepeat] = useState<boolean>(false);
   const [isNowPlaying, setIsNowPlaying] = useState<boolean>(false);
 
-  const updateCue = (cue: Cue) => setCurrentCue({ ...cue });
+  const updateNowIndex = (index: number) => setNowIndex(index);
   const updateIsRepeat = (boolean: boolean) => setIsRepeat(boolean);
   const updateIsNowPlaying = (boolean: boolean) => setIsNowPlaying(boolean);
 
   const { nowAudioRef, tracks, add, reset, inputProps } = useMusicLibrary({
     isNowPlaying,
-    updateCue,
+    updateNowIndex,
     updateIsNowPlaying,
   });
 
-  const nowTrack = tracks[currentCue.now] ?? null;
+  const nowTrack = tracks[nowIndex] ?? null;
 
   useEffect(() => {
     nowAudioRef.current.loop = isRepeat;
@@ -25,25 +25,27 @@ export const PlayerProvider = ({ children }: { children: ReactNode }) => {
 
   useEffect(() => {
     if (isNowPlaying) {
-      forward(currentCue.now);
+      forward(nowIndex);
     }
-  }, [currentCue]);
+  }, [nowIndex]);
 
   useEffect(() => {
     const audio = nowAudioRef.current;
 
     const handleEnded = () => {
-      if (currentCue.next > tracks.length - 1) {
+      const next = nowIndex + 1;
+
+      if (next > tracks.length - 1) {
         stop();
         return;
       }
 
-      setCurrentCue({ now: currentCue.next, next: currentCue.next + 1 });
+      setNowIndex(next);
     };
 
     audio.addEventListener('ended', handleEnded);
     return () => audio.removeEventListener('ended', handleEnded);
-  }, [currentCue, tracks.length]); // 재생 중에 곡이 추가되면 마지막 곡 판정도 새 길이로
+  }, [nowIndex, tracks.length]);
 
   const forward = (now: number) => {
     nowAudioRef.current.src = URL.createObjectURL(tracks[now].file);
@@ -73,7 +75,7 @@ export const PlayerProvider = ({ children }: { children: ReactNode }) => {
 
   const play = useCallback((cardIndex: number) => {
     setIsNowPlaying(true);
-    setCurrentCue({ now: cardIndex, next: cardIndex + 1 });
+    setNowIndex(cardIndex);
   }, []);
 
   const stop = useCallback(() => {
@@ -81,13 +83,13 @@ export const PlayerProvider = ({ children }: { children: ReactNode }) => {
     nowAudioRef.current.removeAttribute('src');
     nowAudioRef.current.load();
     setIsNowPlaying(false);
-    setCurrentCue({ now: -1, next: -1 });
+    setNowIndex(-1);
   }, [nowAudioRef]);
 
   return (
     <PlayerContext
       value={{
-        currentCue,
+        nowIndex,
         isRepeat,
         isNowPlaying,
         tracks,
@@ -95,7 +97,6 @@ export const PlayerProvider = ({ children }: { children: ReactNode }) => {
         updateIsNowPlaying,
         updateIsRepeat,
         togglePlayback,
-        updateCue,
         play,
         stop,
         add,

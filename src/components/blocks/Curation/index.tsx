@@ -7,7 +7,7 @@ type Props = {
 };
 
 const Curation = ({ gridSize }: Props) => {
-  const { tracks, currentCue, play, stop } = usePlayer();
+  const { tracks, nowIndex, play, stop } = usePlayer();
 
   if (tracks.length === 0) return null;
 
@@ -17,7 +17,7 @@ const Curation = ({ gridSize }: Props) => {
         <AudioCard
           key={index}
           cueIndex={index}
-          isCurrent={currentCue.now === index}
+          isCurrent={nowIndex === index}
           onPlay={play}
           onStop={stop}
           metadata={metadata.common}

@@ -1,11 +1,6 @@
 import type { IAudioMetadata } from 'music-metadata';
 import { createContext } from 'react';
 
-export type Cue = {
-  now: number;
-  next: number;
-};
-
 export type Track = {
   id: string;
   file: File;
@@ -13,12 +8,11 @@ export type Track = {
 };
 
 export type PlayerContextValue = {
-  currentCue: Cue;
+  nowIndex: number;
   isNowPlaying: boolean;
   isRepeat: boolean;
   tracks: Track[];
   nowTrack: Track | null;
-  updateCue: (cue: Cue) => void;
   updateIsNowPlaying: (boolean: boolean) => void;
   updateIsRepeat: (boolean: boolean) => void;
   togglePlayback: () => void;

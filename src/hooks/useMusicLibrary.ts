@@ -1,14 +1,14 @@
 import { useRef, useState, type ChangeEvent } from 'react';
 import { parseBlob } from 'music-metadata';
-import type { Cue, Track } from '@/contexts/Player/context';
+import type { Track } from '@/contexts/Player/context';
 
 type Props = {
   isNowPlaying: boolean;
-  updateCue: (cue: Cue) => void;
+  updateNowIndex: (index: number) => void;
   updateIsNowPlaying: (boolean: boolean) => void;
 };
 
-export const useMusicLibrary = ({ isNowPlaying, updateCue, updateIsNowPlaying }: Props) => {
+export const useMusicLibrary = ({ isNowPlaying, updateNowIndex, updateIsNowPlaying }: Props) => {
   const [tracks, setTracks] = useState<Track[]>([]);
 
   const inputRef = useRef<HTMLInputElement>(null);
@@ -25,7 +25,7 @@ export const useMusicLibrary = ({ isNowPlaying, updateCue, updateIsNowPlaying }:
 
     setTracks([]);
     updateIsNowPlaying(false);
-    updateCue({ now: -1, next: -1 });
+    updateNowIndex(-1);
   };
 
   const handleChange = async (event: ChangeEvent<HTMLInputElement>) => {
