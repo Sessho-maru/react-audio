@@ -1,6 +1,6 @@
 import { useRef, useState, type ChangeEvent } from 'react';
-import { parseBlob } from 'music-metadata';
 import type { Track } from '@/contexts/Player/context';
+import { parseFilesInWorker } from '@/workers/metadataParser';
 
 type Props = {
   isNowPlaying: boolean;
@@ -41,17 +41,19 @@ export const useMusicLibrary = ({ isNowPlaying, updateNowIndex, updateIsNowPlayi
     const files = Array.from({ length: 10 }, () => arr).flat();
 
     const generation = generationRef.current;
-    const added = await Promise.all(
-      files.map(async (file): Promise<Track> => ({
-        id: crypto.randomUUID(),
-        file,
-        metadata: await parseBlob(file),
-      })),
-    );
+    const metadataList = await parseFilesInWorker(files);
 
     if (generation !== generationRef.current) {
       return;
     }
+
+    const added = files.map(
+      (file, i): Track => ({
+        id: crypto.randomUUID(),
+        file,
+        metadata: metadataList[i],
+      }),
+    );
 
     setTracks((prev) => [...prev, ...added]);
   };
