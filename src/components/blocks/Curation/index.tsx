@@ -13,7 +13,7 @@ const Curation = ({ gridSize }: Props) => {
 
   return (
     <Grid gridSize={gridSize}>
-      {tracks.map(({ metadata }, index) => (
+      {tracks.map(({ metadata, coverUrl }, index) => (
         <AudioCard
           key={index}
           cueIndex={index}
@@ -21,6 +21,7 @@ const Curation = ({ gridSize }: Props) => {
           onPlay={play}
           onStop={stop}
           metadata={metadata.common}
+          coverUrl={coverUrl}
           gridSize={gridSize}
         />
       ))}

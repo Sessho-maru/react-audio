@@ -1,34 +1,16 @@
-import { useCallback } from 'react';
-import type { IPicture } from 'music-metadata';
 import { css } from '@styled-system/css';
 import { token } from '@styled-system/tokens';
 
 type Props = {
-  pictures?: IPicture[];
+  src: string | null;
   alt: string;
 };
 
-const AlbumCover = ({ pictures, alt }: Props) => {
-  const picture = pictures?.[0];
-  const setArtworkRef = useCallback(
-    (image: HTMLImageElement | null) => {
-      if (!image || !picture) return;
-
-      const blob = new Blob([new Uint8Array(picture.data)], { type: picture.format });
-      const url = URL.createObjectURL(blob);
-      image.src = url;
-
-      return () => URL.revokeObjectURL(url);
-    },
-    [picture],
-  );
-
-  return (
-    <div className={styles.root}>
-      {picture ? <img ref={setArtworkRef} className={styles.image} alt={alt} /> : <Fallback />}
-    </div>
-  );
-};
+const AlbumCover = ({ src, alt }: Props) => (
+  <div className={styles.root}>
+    {src ? <img src={src} className={styles.image} alt={alt} /> : <Fallback />}
+  </div>
+);
 
 const Fallback = () => (
   <svg fill='none' viewBox='-1.715 -1.715 48 48'>

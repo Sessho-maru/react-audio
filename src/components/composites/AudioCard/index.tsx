@@ -15,17 +15,18 @@ type Props = {
   onPlay: (cardIndex: number) => void;
   onStop: () => void;
   metadata: ICommonTagsResult;
+  coverUrl: string | null;
   gridSize: GridSize;
 };
 
-const AudioCard = ({ isCurrent, cueIndex, metadata, onPlay, onStop, gridSize }: Props) => {
+const AudioCard = ({ isCurrent, cueIndex, metadata, coverUrl, onPlay, onStop, gridSize }: Props) => {
   const title = metadata.title?.trim() || 'Untitled';
 
   const isCompact = gridSize === 6;
 
   return (
     <article className={styles.root}>
-      <AlbumCover pictures={metadata.picture} alt={`${title} album cover`} />
+      <AlbumCover src={coverUrl} alt={`${title} album cover`} />
       {!isCompact && <AlbumTitle title={title} current={isCurrent} />}
       <div className={styles.interruptPanel} data-current={isCurrent}>
         <Flex justify='space-between' align='center'>

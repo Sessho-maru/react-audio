@@ -1,8 +1,10 @@
-import type { IAudioMetadata } from 'music-metadata';
-import type { ParseRequest, ParseResponse } from './metadataParser.worker';
+import type { ParsedTrack, WorkerRequest, WorkerResponse } from './metadataParser.worker';
+
+export type OnBatch = (startIndex: number, parsedList: (ParsedTrack | null)[]) => void;
 
 type Pending = {
-  resolve: (metadataList: IAudioMetadata[]) => void;
+  onBatch: OnBatch;
+  resolve: () => void;
   reject: (error: Error) => void;
 };
 
@@ -17,7 +19,7 @@ const getWorker = () => {
 
   worker = new Worker(new URL('./metadataParser.worker.ts', import.meta.url), { type: 'module' });
 
-  worker.onmessage = (event: MessageEvent<ParseResponse>) => {
+  worker.onmessage = (event: MessageEvent<WorkerResponse>) => {
     const response = event.data;
     const request = pending.get(response.requestId);
 
@@ -25,12 +27,18 @@ const getWorker = () => {
       return;
     }
 
-    pending.delete(response.requestId);
-
-    if (response.ok) {
-      request.resolve(response.metadataList);
-    } else {
-      request.reject(new Error(response.message));
+    switch (response.type) {
+      case 'batch':
+        request.onBatch(response.startIndex, response.parsedList);
+        break;
+      case 'done':
+        pending.delete(response.requestId);
+        request.resolve();
+        break;
+      case 'error':
+        pending.delete(response.requestId);
+        request.reject(new Error(response.message));
+        break;
     }
   };
 
@@ -50,9 +58,19 @@ const getWorker = () => {
   return worker;
 };
 
-export const parseFilesInWorker = (files: File[]) =>
-  new Promise<IAudioMetadata[]>((resolve, reject) => {
+export const parseFilesInWorker = (files: File[], onBatch: OnBatch) =>
+  new Promise<void>((resolve, reject) => {
     const requestId = nextRequestId++;
-    pending.set(requestId, { resolve, reject });
-    getWorker().postMessage({ requestId, files } satisfies ParseRequest);
+    pending.set(requestId, { onBatch, resolve, reject });
+    getWorker().postMessage({ type: 'parse', requestId, files } satisfies WorkerRequest);
   });
+
+export const cancelParsing = () => {
+  if (!worker || pending.size === 0) {
+    return;
+  }
+
+  worker.postMessage({ type: 'cancel', requestIds: [...pending.keys()] } satisfies WorkerRequest);
+  pending.forEach((request) => request.resolve());
+  pending.clear();
+};

@@ -5,6 +5,7 @@ export type Track = {
   id: string;
   file: File;
   metadata: IAudioMetadata;
+  coverUrl: string | null;
 };
 
 export type PlayerContextValue = {
