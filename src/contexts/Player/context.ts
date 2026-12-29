@@ -14,6 +14,7 @@ export type PlayerContextValue = {
   isRepeat: boolean;
   tracks: Track[];
   nowTrack: Track | null;
+  isLibraryLoading: boolean;
   updateIsNowPlaying: (boolean: boolean) => void;
   updateIsRepeat: (boolean: boolean) => void;
   togglePlayback: () => void;

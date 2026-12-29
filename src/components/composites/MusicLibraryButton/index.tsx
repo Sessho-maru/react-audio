@@ -5,10 +5,11 @@ import Button from '@/components/parts/Button';
 import MusicLibraryIcon from '@/components/parts/Icons/MusicLibraryIcon';
 import MusicAddIcon from '@/components/parts/Icons/MusicLibraryIcon/MusicAddIcon';
 import MusicResetIcon from '@/components/parts/Icons/MusicLibraryIcon/MusicResetIcon';
+import LoadingDotsIcon from '@/components/parts/Icons/LoadingDotsIcon';
 import { usePlayer } from '@/hooks/usePlayer';
 
 const MusicLibraryButton = () => {
-  const { add, reset } = usePlayer();
+  const { add, reset, isLibraryLoading } = usePlayer();
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -23,8 +24,9 @@ const MusicLibraryButton = () => {
         size='md'
         className='waves-effect waves-light'
         aria-expanded={isOpen}
-        icon={(props) => <MusicLibraryIcon {...props} />}
-        aria-label='library options'
+        aria-busy={isLibraryLoading}
+        icon={(props) => (isLibraryLoading ? <LoadingDotsIcon {...props} /> : <MusicLibraryIcon {...props} />)}
+        aria-label={isLibraryLoading ? 'library options (loading)' : 'library options'}
       />
       <ul className={styles.options} data-open={isOpen}>
         <li>

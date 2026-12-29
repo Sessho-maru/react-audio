@@ -10,6 +10,7 @@ type Props = {
 
 export const useMusicLibrary = ({ isNowPlaying, updateNowIndex, updateIsNowPlaying }: Props) => {
   const [tracks, setTracks] = useState<Track[]>([]);
+  const [loadingCount, setLoadingCount] = useState(0);
 
   const inputRef = useRef<HTMLInputElement>(null);
   const nowAudioRef = useRef<HTMLAudioElement>(new Audio());
@@ -43,6 +44,8 @@ export const useMusicLibrary = ({ isNowPlaying, updateNowIndex, updateIsNowPlayi
     // TODO(bench): 테스트용으로 같은 파일 목록을 10배로 추가. 측정 끝나면 되돌릴 것
     const files = Array.from({ length: 10 }, () => arr).flat();
 
+    setLoadingCount((count) => count + 1);
+
     try {
       await parseFilesInWorker(files, (startIndex, parsedList) => {
         const added = parsedList.flatMap((parsed, i): Track[] => {
@@ -68,12 +71,15 @@ export const useMusicLibrary = ({ isNowPlaying, updateNowIndex, updateIsNowPlayi
       });
     } catch (error) {
       console.error(error);
+    } finally {
+      setLoadingCount((count) => count - 1);
     }
   };
 
   return {
     nowAudioRef,
     tracks,
+    isLibraryLoading: loadingCount > 0,
     add: () => inputRef.current?.click(),
     reset: onReset,
     inputProps: {

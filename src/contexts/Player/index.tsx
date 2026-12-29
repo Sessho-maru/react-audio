@@ -11,7 +11,7 @@ export const PlayerProvider = ({ children }: { children: ReactNode }) => {
   const updateIsRepeat = (boolean: boolean) => setIsRepeat(boolean);
   const updateIsNowPlaying = (boolean: boolean) => setIsNowPlaying(boolean);
 
-  const { nowAudioRef, tracks, add, reset, inputProps } = useMusicLibrary({
+  const { nowAudioRef, tracks, isLibraryLoading, add, reset, inputProps } = useMusicLibrary({
     isNowPlaying,
     updateNowIndex,
     updateIsNowPlaying,
@@ -94,6 +94,7 @@ export const PlayerProvider = ({ children }: { children: ReactNode }) => {
         isNowPlaying,
         tracks,
         nowTrack,
+        isLibraryLoading,
         updateIsNowPlaying,
         updateIsRepeat,
         togglePlayback,
