@@ -61,7 +61,9 @@
 
 ![최적화 전: 파일 추가부터 첫 카드 표시까지 (Range 2.96s–8.38s) Performance 패널](./parsing-webworker/before_preformance.png)
 
-▶ [녹화본: 파일 선택 → 약 5.7초 동안 빈 화면 → 카드 1,940장이 한 번에 표시 (webm, 8초)](./parsing-webworker/before_rec.webm)
+[before_rec.webm](https://github.com/user-attachments/assets/927f3888-1a6e-43a6-9ed4-1980299998b1)
+
+> 녹화본: 파일 선택 → 약 5.7초 동안 빈 화면 → 카드 1,940장이 한 번에 표시 (webm, 8초)
 
 <!-- TODO: GitHub README는 레포 안 webm을 인라인 재생하지 않음. 웹 편집기에 mp4를 드래그해서 받은 user-attachments URL로 교체 -->
 
@@ -80,7 +82,9 @@
 
 ![2단계: 로딩 전체의 Main 트랙 (Range 3.21s–13.91s). 배치가 도착할 때마다 렌더링 작업이 반복됨](./parsing-webworker/step2_main.png)
 
-▶ [녹화본: 파일 선택 직후부터 카드가 배치 단위로 늘어나고, 약 12초에 1,940장 모두 표시 (webm, 18초)](./parsing-webworker/after_rec.webm)
+[after_rec.webm](https://github.com/user-attachments/assets/90b928a9-3540-4d25-af75-97fa14b902eb)
+
+> 녹화본: 파일 선택 직후부터 카드가 배치 단위로 늘어나고, 약 12초에 1,940장 모두 표시 (webm, 18초)
 
 <!-- TODO: GitHub README는 레포 안 webm을 인라인 재생하지 않음. 웹 편집기에 mp4를 드래그해서 받은 user-attachments URL로 교체 -->
 
