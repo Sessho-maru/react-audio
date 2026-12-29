@@ -28,3 +28,6 @@ storybook-static
 
 # Panda
 styled-system
+
+# local benchmark builds (scripts/bench-build.sh)
+.bench
