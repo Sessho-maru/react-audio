@@ -155,6 +155,12 @@ export default defineConfig({
           },
         },
       },
+      keyframes: {
+        loadingDot: {
+          '0%, 50%, 100%': { opacity: 0.3 },
+          '15%': { opacity: 1 },
+        },
+      },
     },
   },
   outdir: 'styled-system',
