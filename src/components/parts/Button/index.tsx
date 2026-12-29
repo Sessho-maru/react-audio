@@ -6,7 +6,7 @@ import type { SystemStyleObject } from '@styled-system/types';
 
 Waves.init();
 
-type Size = 'lg' | 'md' | 'sm';
+type Size = 'lg' | 'md' | 'sm' | 'xs';
 type Priority = 'first' | 'second' | 'third' | 'ghost' | 'destructive';
 type Type = 'circle' | 'rect' | 'amulet';
 
@@ -78,6 +78,11 @@ const styles = {
           minWidth: '50px',
           minHeight: '50px',
         },
+        xs: {
+          '--button-size': '2.2vw',
+          minWidth: '34px',
+          minHeight: '34px',
+        },
       },
       priority: {
         first: {
@@ -145,6 +150,12 @@ const styles = {
           height: '1.6vw',
           minWidth: '24px',
           minHeight: '24px',
+        },
+        xs: {
+          width: '1.1vw',
+          height: '1.1vw',
+          minWidth: '18px',
+          minHeight: '18px',
         },
       },
     },
