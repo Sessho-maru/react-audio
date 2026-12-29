@@ -7,7 +7,7 @@ import type { GridSize } from '@/components/parts/Grid';
 import AlbumTitle from './AlbumTitle';
 import { memo } from 'react';
 import Flex from '@/components/parts/Flex';
-import HotCueButtons from '@/components/composites/HotCueButtons';
+// import HotCueButtons from '@/components/composites/HotCueButtons';
 
 type Props = {
   isCurrent: boolean;
@@ -40,7 +40,7 @@ const AudioCard = ({ isCurrent, cueIndex, metadata, coverUrl, onPlay, onStop, gr
               {isCurrent ? 'STOP' : 'PLAY'}
             </Text>
           </Button>
-          {!isCompact && <HotCueButtons />}
+          {/* {!isCompact && <HotCueButtons />} */}
         </Flex>
       </div>
     </article>

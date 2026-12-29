@@ -1,7 +1,7 @@
 import { parseBlob, type IAudioMetadata, type IPicture } from 'music-metadata';
 
-const BATCH_SIZE = 100;
-const THUMBNAIL_SIZE = 500;
+const BATCH_SIZE = 10;
+const THUMBNAIL_SIZE = 700;
 
 export type ParsedTrack = {
   metadata: IAudioMetadata;
