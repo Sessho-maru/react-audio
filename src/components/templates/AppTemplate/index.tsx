@@ -8,7 +8,7 @@ import type { GridSize } from '@/components/parts/Grid';
 import type { SearchField } from '@/hooks/useTrackSearch';
 
 const AppTemplate = () => {
-  const [gridSize, setGridSize] = useState<GridSize>(6);
+  const [gridSize, setGridSize] = useState<GridSize>(4);
   const [searchKeyword, setSearchKeyword] = useState('');
   const [searchFields, setSearchFields] = useState<SearchField[]>(['title']);
 

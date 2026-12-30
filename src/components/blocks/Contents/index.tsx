@@ -3,6 +3,7 @@ import { css } from '@styled-system/css';
 import { Route, Routes } from 'react-router';
 import Curation from '@/components/blocks/Curation';
 import MusicLibraryButton from '@/components/composites/MusicLibraryButton';
+import DotScrollbar from '@/components/parts/DotScrollbar';
 import type { GridSize } from '@/components/parts/Grid';
 import type { SearchField } from '@/hooks/useTrackSearch';
 
@@ -14,6 +15,7 @@ type Props = {
 
 const Contents = ({ gridSize, searchKeyword, searchFields }: Props) => {
   const scrollRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
 
   const SCROLL_SPEED_DIVISOR = 3;
 
@@ -37,32 +39,45 @@ const Contents = ({ gridSize, searchKeyword, searchFields }: Props) => {
   }, [scrollRef]);
 
   return (
-    <div ref={scrollRef} className={styles.root}>
-      <Routes>
-        <Route
-          path='/'
-          element={
-            <Curation
-              gridSize={gridSize}
-              scrollRef={scrollRef}
-              searchKeyword={searchKeyword}
-              searchFields={searchFields}
+    <div className={styles.root}>
+      <div ref={scrollRef} className={styles.body}>
+        <div ref={contentRef}>
+          <Routes>
+            <Route
+              path='/'
+              element={
+                <Curation
+                  gridSize={gridSize}
+                  scrollRef={scrollRef}
+                  searchKeyword={searchKeyword}
+                  searchFields={searchFields}
+                />
+              }
             />
-          }
-        />
-      </Routes>
-      <MusicLibraryButton />
+          </Routes>
+        </div>
+        <MusicLibraryButton />
+      </div>
+      <DotScrollbar scrollRef={scrollRef} contentRef={contentRef} />
     </div>
   );
 };
 
 const styles = {
   root: css({
+    position: 'relative',
+    height: 'full',
+  }),
+  body: css({
     paddingInline: 'inset.2xl',
     paddingBlock: 'inset.md',
     display: 'block',
     overflow: 'auto',
     height: 'full',
+    scrollbarWidth: 'none',
+    '&::-webkit-scrollbar': {
+      display: 'none',
+    },
   }),
 };
 

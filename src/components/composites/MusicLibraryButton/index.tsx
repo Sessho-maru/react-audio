@@ -77,7 +77,7 @@ const actionButton = {
 const styles = {
   root: css({
     position: 'fixed',
-    right: '23px',
+    right: '15px',
     bottom: '23px',
     paddingTop: '15px',
   }),
