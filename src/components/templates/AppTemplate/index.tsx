@@ -2,24 +2,31 @@ import Aside from '@/components/blocks/Aside';
 import Control from '@/components/blocks/Control';
 import Contents from '@/components/blocks/Contents';
 import { css } from '@styled-system/css';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import GridLayoutUnderLg from '@/components/parts/Grid/GridLayoutUnderLg';
 import type { GridSize } from '@/components/parts/Grid';
 import type { SearchField } from '@/hooks/useTrackSearch';
+import type { CurationHandle } from '@/components/blocks/Curation';
 
 const AppTemplate = () => {
   const [gridSize, setGridSize] = useState<GridSize>(4);
   const [searchKeyword, setSearchKeyword] = useState('');
   const [searchFields, setSearchFields] = useState<SearchField[]>(['title']);
 
+  const curationRef = useRef<CurationHandle>(null);
+
   const updateGridSize = (size: GridSize) => setGridSize(size);
+
+  useEffect(() => {
+    curationRef.current?.revealNowPlaying();
+  }, [gridSize])
 
   return (
     <GridLayoutUnderLg current={gridSize} force={6}>
       {(computedSize) => (
         <div className={styles.root}>
           <aside aria-label='aside menu' className={styles.aside}>
-            <Aside onUpdateGridSize={updateGridSize} />
+            <Aside gridSize={gridSize} onUpdateGridSize={updateGridSize} />
           </aside>
           <section aria-label='playback controller' className={styles.control}>
             <Control
@@ -27,10 +34,12 @@ const AppTemplate = () => {
               fields={searchFields}
               onKeywordChange={setSearchKeyword}
               onFieldsChange={setSearchFields}
+              onRevealNowPlaying={() => curationRef.current?.revealNowPlaying()}
             />
           </section>
           <main className={styles.contents}>
             <Contents
+              curationRef={curationRef}
               gridSize={computedSize}
               searchKeyword={searchKeyword}
               searchFields={searchFields}

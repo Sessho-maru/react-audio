@@ -2,8 +2,11 @@ import {
   useCallback,
   useDeferredValue,
   useEffect,
+  useImperativeHandle,
   useLayoutEffect,
+  useRef,
   useState,
+  type Ref,
   type RefObject,
 } from 'react';
 import { useVirtualizer } from '@tanstack/react-virtual';
@@ -17,20 +20,26 @@ import { useTrackSearch, type SearchField } from '@/hooks/useTrackSearch';
 const INITIAL_ROW_HEIGHT = 300;
 const OVERSCAN_ROWS = 1;
 
+export type CurationHandle = {
+  revealNowPlaying: () => void;
+};
+
 type Props = {
+  ref?: Ref<CurationHandle>;
   gridSize: GridSize;
   scrollRef: RefObject<HTMLDivElement | null>;
   searchKeyword: string;
   searchFields: SearchField[];
 };
 
-const Curation = ({ gridSize, scrollRef, searchKeyword, searchFields }: Props) => {
+const Curation = ({ ref, gridSize, scrollRef, searchKeyword, searchFields }: Props) => {
   const { tracks, nowIndex, play, stop } = usePlayer();
 
   const deferredSearchKeyword = useDeferredValue(searchKeyword);
   const results = useTrackSearch(tracks, deferredSearchKeyword, searchFields);
 
   const [rowHeight, setRowHeight] = useState(INITIAL_ROW_HEIGHT);
+  const firstRowRef = useRef<HTMLDivElement | null>(null);
 
   const rowCount = Math.ceil(results.length / gridSize);
 
@@ -42,6 +51,14 @@ const Curation = ({ gridSize, scrollRef, searchKeyword, searchFields }: Props) =
   });
 
   useLayoutEffect(() => {
+    const row = firstRowRef.current;
+
+    if (row) {
+      setRowHeight(row.getBoundingClientRect().height);
+    }
+  }, [gridSize]);
+
+  useLayoutEffect(() => {
     virtualizer.measure();
   }, [rowHeight, virtualizer]);
 
@@ -49,15 +66,34 @@ const Curation = ({ gridSize, scrollRef, searchKeyword, searchFields }: Props) =
     virtualizer.scrollToOffset(0);
   }, [deferredSearchKeyword, searchFields, virtualizer]);
 
+  useImperativeHandle(
+    ref,
+    () => ({
+      revealNowPlaying: () => {
+        const position = results.findIndex(({ index }) => index === nowIndex);
+
+        if (position < 0) return;
+
+        virtualizer.scrollToIndex(Math.floor(position / gridSize), { align: 'center' });
+      },
+    }),
+    [results, nowIndex, gridSize, virtualizer],
+  );
+
   const observeRowHeight = useCallback((row: HTMLDivElement | null) => {
     if (!row) return;
+
+    firstRowRef.current = row;
 
     const observer = new ResizeObserver(([entry]) => {
       setRowHeight(entry.borderBoxSize[0].blockSize);
     });
 
     observer.observe(row);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      firstRowRef.current = null;
+    };
   }, []);
 
   if (tracks.length > 0 && results.length === 0) {

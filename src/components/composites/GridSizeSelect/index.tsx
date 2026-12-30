@@ -6,10 +6,11 @@ import type { GridSize } from '@/components/parts/Grid';
 import Stack from '@/components/parts/Stack';
 
 type Props = {
+  gridSize: GridSize;
   onUpdateGridSize: (size: GridSize) => void;
 };
 
-const GridSizeSelect = ({ onUpdateGridSize }: Props) => (
+const GridSizeSelect = ({ gridSize, onUpdateGridSize }: Props) => (
   <Stack gap={'sm'}>
     <Text type='label' size='sm'>
       Grid Size
@@ -22,6 +23,7 @@ const GridSizeSelect = ({ onUpdateGridSize }: Props) => (
           type='amulet'
           css={styles.item}
           aria-label='show curation on 3 columns'
+          aria-pressed={gridSize === 3}
           onClick={() => onUpdateGridSize(3)}
         >
           3
@@ -34,6 +36,7 @@ const GridSizeSelect = ({ onUpdateGridSize }: Props) => (
           type='amulet'
           css={styles.item}
           aria-label='show curation on 4 columns'
+          aria-pressed={gridSize === 4}
           onClick={() => onUpdateGridSize(4)}
         >
           4
@@ -46,6 +49,7 @@ const GridSizeSelect = ({ onUpdateGridSize }: Props) => (
           type='amulet'
           css={styles.item}
           aria-label='show curation on 6 columns'
+          aria-pressed={gridSize === 6}
           onClick={() => onUpdateGridSize(6)}
         >
           6
@@ -62,6 +66,13 @@ const styles = {
     backgroundColor: 'darkIndigo',
     _hover: {
       backgroundColor: 'app.accent',
+    },
+    _pressed: {
+      backgroundColor: 'app.accent/30',
+      cursor: 'default',
+      _hover: {
+        backgroundColor: 'app.accent/30',
+      },
     },
   }),
 };

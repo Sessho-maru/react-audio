@@ -4,12 +4,13 @@ import ThemeToggle from '@/components/composites/ThemeToggle';
 import { css } from '@styled-system/css';
 
 type Props = {
+  gridSize: GridSize;
   onUpdateGridSize: (size: GridSize) => void;
 };
 
-const Aside = ({ onUpdateGridSize }: Props) => (
+const Aside = ({ gridSize, onUpdateGridSize }: Props) => (
   <div className={styles.root}>
-    <GridSizeSelect onUpdateGridSize={onUpdateGridSize} />
+    <GridSizeSelect gridSize={gridSize} onUpdateGridSize={onUpdateGridSize} />
     <div className={styles.themeToggle}>
       <ThemeToggle />
     </div>

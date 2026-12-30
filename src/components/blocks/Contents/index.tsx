@@ -1,19 +1,20 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type Ref } from 'react';
 import { css } from '@styled-system/css';
 import { Route, Routes } from 'react-router';
-import Curation from '@/components/blocks/Curation';
+import Curation, { type CurationHandle } from '@/components/blocks/Curation';
 import MusicLibraryButton from '@/components/composites/MusicLibraryButton';
 import DotScrollbar from '@/components/parts/DotScrollbar';
 import type { GridSize } from '@/components/parts/Grid';
 import type { SearchField } from '@/hooks/useTrackSearch';
 
 type Props = {
+  curationRef: Ref<CurationHandle>;
   gridSize: GridSize;
   searchKeyword: string;
   searchFields: SearchField[];
 };
 
-const Contents = ({ gridSize, searchKeyword, searchFields }: Props) => {
+const Contents = ({ curationRef, gridSize, searchKeyword, searchFields }: Props) => {
   const scrollRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
 
@@ -47,6 +48,7 @@ const Contents = ({ gridSize, searchKeyword, searchFields }: Props) => {
               path='/'
               element={
                 <Curation
+                  ref={curationRef}
                   gridSize={gridSize}
                   scrollRef={scrollRef}
                   searchKeyword={searchKeyword}
