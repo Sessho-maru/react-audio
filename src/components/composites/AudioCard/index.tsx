@@ -19,7 +19,15 @@ type Props = {
   gridSize: GridSize;
 };
 
-const AudioCard = ({ isCurrent, cueIndex, metadata, coverUrl, onPlay, onStop, gridSize }: Props) => {
+const AudioCard = ({
+  isCurrent,
+  cueIndex,
+  metadata,
+  coverUrl,
+  onPlay,
+  onStop,
+  gridSize,
+}: Props) => {
   const title = metadata.title?.trim() || 'Untitled';
 
   const isCompact = gridSize === 6;
@@ -36,9 +44,7 @@ const AudioCard = ({ isCurrent, cueIndex, metadata, coverUrl, onPlay, onStop, gr
             css={styles.button}
             onClick={() => (isCurrent ? onStop() : onPlay(cueIndex))}
           >
-            <Text bold>
-              {isCurrent ? 'STOP' : 'PLAY'}
-            </Text>
+            <Text bold>{isCurrent ? 'STOP' : 'PLAY'}</Text>
           </Button>
           {/* {!isCompact && <HotCueButtons />} */}
         </Flex>
@@ -51,11 +57,11 @@ const styles = {
   root: css({
     cursor: 'pointer',
     margin: '0.5rem 0 1rem',
-    boxShadow:
-      '0 2px 2px 0 rgba(0,0,0,0.14), 0 3px 1px -2px rgba(0,0,0,0.12), 0 1px 5px 0 rgba(0,0,0,0.2)',
+    backgroundColor: 'background.card',
+    boxShadow: 'card',
     transition: 'box-shadow 0.25s',
     _hover: {
-      boxShadow: '0 8px 17px 0 rgba(0,0,0,0.2), 0 6px 20px 0 rgba(0,0,0,0.19)',
+      boxShadow: 'cardHover',
     },
   }),
   interruptPanel: css({
