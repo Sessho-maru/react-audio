@@ -9,6 +9,7 @@ const FIELD_OPTIONS: { field: SearchField; label: string }[] = [
   { field: 'title', label: 'Title' },
   { field: 'artist', label: 'Artist' },
   { field: 'remixArtist', label: 'Remix Artist' },
+  { field: 'featuredArtist', label: 'Feat. Artist' },
   { field: 'album', label: 'Album' },
 ];
 

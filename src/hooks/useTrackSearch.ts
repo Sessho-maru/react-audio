@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import type { Track } from '@/contexts/Player/context';
 
-export type SearchField = 'title' | 'artist' | 'remixArtist' | 'album';
+export type SearchField = 'title' | 'artist' | 'remixArtist' | 'featuredArtist' | 'album';
 
 export type SearchResult = {
   track: Track;
@@ -10,8 +10,13 @@ export type SearchResult = {
 
 type SearchEntry = Record<SearchField, string>;
 
-// "Title (Someone Remix)", "Title [Someone Edit]"
-const REMIX_PATTERN = /[([]([^()[\]]+?)\s+(?:remix|re-?edit|edit|rework|bootleg)\s*[)\]]/gi;
+// "Title (Someone Remix)", "Title [Someone Edit]", "Title - Someone Remix"
+const REMIX_PATTERN =
+  /(?:[([]|\s-\s)([^()[\]]+?)\s+(?:remix|re-?edit|edit|rework|bootleg)\s*(?:[)\]]|$)/gi;
+
+// "Title (feat. Someone)", "Title Ft. Someone (Other Remix)"
+const FEATURING_PATTERN =
+  /(?:^|[\s([])(?:feat\.|ft\.|featuring)\s+([^()[\]]+?)\s*(?=[()[\]]|\s-\s|$)/gi;
 
 const VERSION_WORDS = new Set([
   'radio',
@@ -35,6 +40,9 @@ export const extractRemixArtists = (title: string) =>
     (name) => !VERSION_WORDS.has(name.toLowerCase()),
   );
 
+export const extractFeaturedArtists = (title: string) =>
+  Array.from(title.matchAll(FEATURING_PATTERN), (match) => match[1].trim());
+
 const toSearchEntry = (track: Track): SearchEntry => {
   const cached = entryCache.get(track);
   if (cached) return cached;
@@ -45,6 +53,7 @@ const toSearchEntry = (track: Track): SearchEntry => {
     title: normalize(title),
     artist: normalize(artist),
     remixArtist: normalize([...remixer, ...extractRemixArtists(title)].join('\n')),
+    featuredArtist: normalize(extractFeaturedArtists(title).join('\n')),
     album: normalize(album),
   };
 
