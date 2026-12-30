@@ -6,6 +6,7 @@ import Button from '@/components/parts/Button';
 import type { GridSize } from '@/components/parts/Grid';
 import AlbumTitle from './AlbumTitle';
 import { memo } from 'react';
+import { Link } from 'react-router';
 import Flex from '@/components/parts/Flex';
 // import HotCueButtons from '@/components/composites/HotCueButtons';
 
@@ -34,8 +35,14 @@ const AudioCard = ({
 
   return (
     <article className={styles.root}>
-      <AlbumCover src={coverUrl} alt={`${title} album cover`} />
-      {!isCompact && <AlbumTitle title={title} current={isCurrent} />}
+      {isCompact ? (
+        <Link to={`/${cueIndex}`} className={styles.coverLink} aria-label={`${title} details`}>
+          <AlbumCover src={coverUrl} alt={`${title} album cover`} />
+        </Link>
+      ) : (
+        <AlbumCover src={coverUrl} alt={`${title} album cover`} />
+      )}
+      {!isCompact && <AlbumTitle cueIndex={cueIndex} title={title} current={isCurrent} />}
       <div className={styles.interruptPanel} data-current={isCurrent}>
         <Flex justify='space-between' align='center'>
           <Button
@@ -55,7 +62,6 @@ const AudioCard = ({
 
 const styles = {
   root: css({
-    cursor: 'pointer',
     margin: '0.5rem 0 1rem',
     backgroundColor: 'background.card',
     boxShadow: 'card',
@@ -63,6 +69,9 @@ const styles = {
     _hover: {
       boxShadow: 'cardHover',
     },
+  }),
+  coverLink: css({
+    display: 'block',
   }),
   interruptPanel: css({
     paddingInline: 'inset.sm',

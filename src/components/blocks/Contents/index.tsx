@@ -1,7 +1,8 @@
-import { useEffect, useRef, type Ref } from 'react';
+import { useEffect, useLayoutEffect, useRef, type Ref } from 'react';
 import { css } from '@styled-system/css';
-import { Route, Routes } from 'react-router';
-import Curation, { type CurationHandle } from '@/components/blocks/Curation';
+import { Route, Routes, useLocation } from 'react-router';
+import AudioDetail from '@/components/blocks/AudioDetail';
+import Curation, { type CurationHandle, type CurationSnapshot } from '@/components/blocks/Curation';
 import MusicLibraryButton from '@/components/composites/MusicLibraryButton';
 import DotScrollbar from '@/components/parts/DotScrollbar';
 import type { GridSize } from '@/components/parts/Grid';
@@ -17,6 +18,8 @@ type Props = {
 const Contents = ({ curationRef, gridSize, searchKeyword, searchFields }: Props) => {
   const scrollRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
+  const curationSnapshotRef = useRef<CurationSnapshot>({ scrollTop: 0, rowHeight: null });
+  const { pathname } = useLocation();
 
   const SCROLL_SPEED_DIVISOR = 3;
 
@@ -51,11 +54,13 @@ const Contents = ({ curationRef, gridSize, searchKeyword, searchFields }: Props)
                   ref={curationRef}
                   gridSize={gridSize}
                   scrollRef={scrollRef}
+                  snapshotRef={curationSnapshotRef}
                   searchKeyword={searchKeyword}
                   searchFields={searchFields}
                 />
               }
             />
+            <Route path='/:cardIndex' element={<AudioDetail />} />
           </Routes>
         </div>
         <MusicLibraryButton />

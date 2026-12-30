@@ -24,21 +24,36 @@ export type CurationHandle = {
   revealNowPlaying: () => void;
 };
 
+export type CurationSnapshot = {
+  scrollTop: number;
+  rowHeight: number | null;
+};
+
 type Props = {
   ref?: Ref<CurationHandle>;
   gridSize: GridSize;
   scrollRef: RefObject<HTMLDivElement | null>;
+  snapshotRef: RefObject<CurationSnapshot>;
   searchKeyword: string;
   searchFields: SearchField[];
 };
 
-const Curation = ({ ref, gridSize, scrollRef, searchKeyword, searchFields }: Props) => {
+const Curation = ({
+  ref,
+  gridSize,
+  scrollRef,
+  snapshotRef,
+  searchKeyword,
+  searchFields,
+}: Props) => {
   const { tracks, nowIndex, play, stop } = usePlayer();
 
   const deferredSearchKeyword = useDeferredValue(searchKeyword);
   const results = useTrackSearch(tracks, deferredSearchKeyword, searchFields);
 
-  const [rowHeight, setRowHeight] = useState(INITIAL_ROW_HEIGHT);
+  const [rowHeight, setRowHeight] = useState(
+    () => snapshotRef.current.rowHeight ?? INITIAL_ROW_HEIGHT,
+  );
   const firstRowRef = useRef<HTMLDivElement | null>(null);
 
   const rowCount = Math.ceil(results.length / gridSize);
@@ -48,7 +63,18 @@ const Curation = ({ ref, gridSize, scrollRef, searchKeyword, searchFields }: Pro
     getScrollElement: () => scrollRef.current,
     estimateSize: () => rowHeight,
     overscan: OVERSCAN_ROWS,
+    initialOffset: () => snapshotRef.current.scrollTop,
   });
+
+  useLayoutEffect(() => {
+    const snapshot = snapshotRef.current;
+
+    virtualizer.scrollToOffset(snapshot.scrollTop);
+
+    return () => {
+      snapshot.scrollTop = virtualizer.scrollOffset ?? 0;
+    };
+  }, [snapshotRef, virtualizer]);
 
   useLayoutEffect(() => {
     const row = firstRowRef.current;
@@ -59,12 +85,9 @@ const Curation = ({ ref, gridSize, scrollRef, searchKeyword, searchFields }: Pro
   }, [gridSize]);
 
   useLayoutEffect(() => {
+    snapshotRef.current.rowHeight = rowHeight;
     virtualizer.measure();
-  }, [rowHeight, virtualizer]);
-
-  useEffect(() => {
-    virtualizer.scrollToOffset(0);
-  }, [deferredSearchKeyword, virtualizer]);
+  }, [rowHeight, snapshotRef, virtualizer]);
 
   useImperativeHandle(
     ref,
