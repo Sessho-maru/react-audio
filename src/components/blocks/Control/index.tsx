@@ -15,19 +15,21 @@ type Props = {
   fields: SearchField[];
   onKeywordChange: (keyword: string) => void;
   onFieldsChange: (fields: SearchField[]) => void;
+  onRevealNowPlaying: () => void;
 };
 
-const Control = ({ keyword, fields, onKeywordChange, onFieldsChange }: Props) => {
+const Control = ({
+  keyword,
+  fields,
+  onKeywordChange,
+  onFieldsChange,
+  onRevealNowPlaying,
+}: Props) => {
   const { togglePlayback, nowTrack } = usePlayer();
 
   const [isSearchOpen, setIsSearchOpen] = useState(false);
 
   const searchInputRef = useRef<HTMLInputElement>(null);
-
-  const closeSearch = () => {
-    setIsSearchOpen(false);
-    onKeywordChange('');
-  };
 
   useEffect(() => {
     if (isSearchOpen) {
@@ -66,7 +68,7 @@ const Control = ({ keyword, fields, onKeywordChange, onFieldsChange }: Props) =>
         css={styles.searchButton}
         className='waves-effect waves-light'
         icon={(props) => <SearchIcon {...props} />}
-        onClick={() => (isSearchOpen ? closeSearch() : setIsSearchOpen(true))}
+        onClick={() => (isSearchOpen ? setIsSearchOpen(false) : setIsSearchOpen(true))}
         aria-label='toggle search'
         aria-expanded={isSearchOpen}
         aria-keyshortcuts='F3'
@@ -85,7 +87,7 @@ const Control = ({ keyword, fields, onKeywordChange, onFieldsChange }: Props) =>
           inputRef={searchInputRef}
         />
       ) : (
-        <NowPlaying metadata={nowTrack?.metadata ?? null} />
+        <NowPlaying metadata={nowTrack?.metadata ?? null} onTitleClick={onRevealNowPlaying} />
       )}
     </Flex>
   );

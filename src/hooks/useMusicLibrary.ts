@@ -41,15 +41,12 @@ export const useMusicLibrary = ({ isNowPlaying, updateNowIndex, updateIsNowPlayi
 
     event.currentTarget.value = '';
 
-    // TODO(bench): 테스트용으로 같은 파일 목록을 10배로 추가. 측정 끝나면 되돌릴 것
-    const files = Array.from({ length: 10 }, () => arr).flat();
-
     setLoadingCount((count) => count + 1);
 
     try {
-      await parseFilesInWorker(files, (startIndex, parsedList) => {
+      await parseFilesInWorker(arr, (startIndex, parsedList) => {
         const added = parsedList.flatMap((parsed, i): Track[] => {
-          const file = files[startIndex + i];
+          const file = arr[startIndex + i];
 
           if (!parsed) {
             console.warn(`Parsing Failed: ${file.name}`);
