@@ -39,8 +39,7 @@ const styles = {
     },
     _focusVisible: {
       color: 'app.tertiary',
-      outline: 'border.focus.button',
-      outlineOffset: '2px',
+      outline: 'none',
     },
   }),
 };
