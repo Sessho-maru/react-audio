@@ -4,11 +4,12 @@ import Flex from '@/components/parts/Flex';
 import Stack from '@/components/parts/Stack';
 import Text from '@/components/parts/Text';
 
-export type SearchField = 'artist' | 'title' | 'album';
+export type SearchField = 'title' | 'artist' | 'remixArtist' | 'album';
 
 const FIELD_OPTIONS: { field: SearchField; label: string }[] = [
   { field: 'title', label: 'Title' },
   { field: 'artist', label: 'Artist' },
+  { field: 'remixArtist', label: 'Remix Artist' },
   { field: 'album', label: 'Album' },
 ];
 

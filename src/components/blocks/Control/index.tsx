@@ -15,7 +15,7 @@ const Control = () => {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   // TODO: 검색 로직 연결 전까지 임시로 Control 안에 둠
   const [keyword, setKeyword] = useState('');
-  const [fields, setFields] = useState<SearchField[]>(['artist', 'title', 'album']);
+  const [fields, setFields] = useState<SearchField[]>(['title']);
 
   const searchInputRef = useRef<HTMLInputElement>(null);
 
