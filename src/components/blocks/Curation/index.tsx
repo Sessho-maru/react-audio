@@ -64,7 +64,7 @@ const Curation = ({ ref, gridSize, scrollRef, searchKeyword, searchFields }: Pro
 
   useEffect(() => {
     virtualizer.scrollToOffset(0);
-  }, [deferredSearchKeyword, searchFields, virtualizer]);
+  }, [deferredSearchKeyword, virtualizer]);
 
   useImperativeHandle(
     ref,
