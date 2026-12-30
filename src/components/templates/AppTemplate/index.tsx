@@ -5,9 +5,12 @@ import { css } from '@styled-system/css';
 import { useState } from 'react';
 import GridLayoutUnderLg from '@/components/parts/Grid/GridLayoutUnderLg';
 import type { GridSize } from '@/components/parts/Grid';
+import type { SearchField } from '@/hooks/useTrackSearch';
 
 const AppTemplate = () => {
-  const [gridSize, setGridSize] = useState<GridSize>(4);
+  const [gridSize, setGridSize] = useState<GridSize>(6);
+  const [searchKeyword, setSearchKeyword] = useState('');
+  const [searchFields, setSearchFields] = useState<SearchField[]>(['title']);
 
   const updateGridSize = (size: GridSize) => setGridSize(size);
 
@@ -19,10 +22,19 @@ const AppTemplate = () => {
             <Aside onUpdateGridSize={updateGridSize} />
           </aside>
           <section aria-label='playback controller' className={styles.control}>
-            <Control />
+            <Control
+              keyword={searchKeyword}
+              fields={searchFields}
+              onKeywordChange={setSearchKeyword}
+              onFieldsChange={setSearchFields}
+            />
           </section>
           <main className={styles.contents}>
-            <Contents gridSize={computedSize} />
+            <Contents
+              gridSize={computedSize}
+              searchKeyword={searchKeyword}
+              searchFields={searchFields}
+            />
           </main>
         </div>
       )}

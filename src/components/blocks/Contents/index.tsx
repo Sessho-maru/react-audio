@@ -4,12 +4,15 @@ import { Route, Routes } from 'react-router';
 import Curation from '@/components/blocks/Curation';
 import MusicLibraryButton from '@/components/composites/MusicLibraryButton';
 import type { GridSize } from '@/components/parts/Grid';
+import type { SearchField } from '@/hooks/useTrackSearch';
 
 type Props = {
   gridSize: GridSize;
+  searchKeyword: string;
+  searchFields: SearchField[];
 };
 
-const Contents = ({ gridSize }: Props) => {
+const Contents = ({ gridSize, searchKeyword, searchFields }: Props) => {
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const SCROLL_SPEED_DIVISOR = 3;
@@ -24,7 +27,8 @@ const Contents = ({ gridSize }: Props) => {
 
       event.preventDefault();
 
-      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? scrollElement.clientHeight : 1;
+      const unit =
+        event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? scrollElement.clientHeight : 1;
       scrollElement.scrollTop += (event.deltaY * unit) / SCROLL_SPEED_DIVISOR;
     };
 
@@ -35,7 +39,17 @@ const Contents = ({ gridSize }: Props) => {
   return (
     <div ref={scrollRef} className={styles.root}>
       <Routes>
-        <Route path='/' element={<Curation gridSize={gridSize} scrollRef={scrollRef} />} />
+        <Route
+          path='/'
+          element={
+            <Curation
+              gridSize={gridSize}
+              scrollRef={scrollRef}
+              searchKeyword={searchKeyword}
+              searchFields={searchFields}
+            />
+          }
+        />
       </Routes>
       <MusicLibraryButton />
     </div>

@@ -7,17 +7,27 @@ import Button from '@/components/parts/Button';
 import Flex from '@/components/parts/Flex';
 import SearchIcon from '@/components/parts/Icons/SearchIcon';
 import NowPlaying from '@/components/composites/NowPlaying';
-import Search, { type SearchField } from '@/components/composites/Search';
+import Search from '@/components/composites/Search';
+import type { SearchField } from '@/hooks/useTrackSearch';
 
-const Control = () => {
+type Props = {
+  keyword: string;
+  fields: SearchField[];
+  onKeywordChange: (keyword: string) => void;
+  onFieldsChange: (fields: SearchField[]) => void;
+};
+
+const Control = ({ keyword, fields, onKeywordChange, onFieldsChange }: Props) => {
   const { togglePlayback, nowTrack } = usePlayer();
 
   const [isSearchOpen, setIsSearchOpen] = useState(false);
-  // TODO: 검색 로직 연결 전까지 임시로 Control 안에 둠
-  const [keyword, setKeyword] = useState('');
-  const [fields, setFields] = useState<SearchField[]>(['title']);
 
   const searchInputRef = useRef<HTMLInputElement>(null);
+
+  const closeSearch = () => {
+    setIsSearchOpen(false);
+    onKeywordChange('');
+  };
 
   useEffect(() => {
     if (isSearchOpen) {
@@ -56,7 +66,7 @@ const Control = () => {
         css={styles.searchButton}
         className='waves-effect waves-light'
         icon={(props) => <SearchIcon {...props} />}
-        onClick={() => setIsSearchOpen((open) => !open)}
+        onClick={() => (isSearchOpen ? closeSearch() : setIsSearchOpen(true))}
         aria-label='toggle search'
         aria-expanded={isSearchOpen}
         aria-keyshortcuts='F3'
@@ -70,8 +80,8 @@ const Control = () => {
         <Search
           keyword={keyword}
           fields={fields}
-          onKeywordChange={setKeyword}
-          onFieldsChange={setFields}
+          onKeywordChange={onKeywordChange}
+          onFieldsChange={onFieldsChange}
           inputRef={searchInputRef}
         />
       ) : (

@@ -1,9 +1,18 @@
-import { useCallback, useLayoutEffect, useState, type RefObject } from 'react';
+import {
+  useCallback,
+  useDeferredValue,
+  useEffect,
+  useLayoutEffect,
+  useState,
+  type RefObject,
+} from 'react';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import { css } from '@styled-system/css';
 import Grid, { type GridSize } from '@/components/parts/Grid';
 import AudioCard from '@/components/composites/AudioCard';
 import { usePlayer } from '@/hooks/usePlayer';
+import Text from '@/components/parts/Text';
+import { useTrackSearch, type SearchField } from '@/hooks/useTrackSearch';
 
 const INITIAL_ROW_HEIGHT = 300;
 const OVERSCAN_ROWS = 1;
@@ -11,14 +20,19 @@ const OVERSCAN_ROWS = 1;
 type Props = {
   gridSize: GridSize;
   scrollRef: RefObject<HTMLDivElement | null>;
+  searchKeyword: string;
+  searchFields: SearchField[];
 };
 
-const Curation = ({ gridSize, scrollRef }: Props) => {
+const Curation = ({ gridSize, scrollRef, searchKeyword, searchFields }: Props) => {
   const { tracks, nowIndex, play, stop } = usePlayer();
+
+  const deferredSearchKeyword = useDeferredValue(searchKeyword);
+  const results = useTrackSearch(tracks, deferredSearchKeyword, searchFields);
 
   const [rowHeight, setRowHeight] = useState(INITIAL_ROW_HEIGHT);
 
-  const rowCount = Math.ceil(tracks.length / gridSize);
+  const rowCount = Math.ceil(results.length / gridSize);
 
   const virtualizer = useVirtualizer({
     count: rowCount,
@@ -31,6 +45,10 @@ const Curation = ({ gridSize, scrollRef }: Props) => {
     virtualizer.measure();
   }, [rowHeight, virtualizer]);
 
+  useEffect(() => {
+    virtualizer.scrollToOffset(0);
+  }, [deferredSearchKeyword, searchFields, virtualizer]);
+
   const observeRowHeight = useCallback((row: HTMLDivElement | null) => {
     if (!row) return;
 
@@ -42,11 +60,19 @@ const Curation = ({ gridSize, scrollRef }: Props) => {
     return () => observer.disconnect();
   }, []);
 
+  if (tracks.length > 0 && results.length === 0) {
+    return (
+      <Text role='status' css={styles.empty}>
+        No results
+      </Text>
+    );
+  }
+
   return (
     <div className={styles.list} style={{ height: virtualizer.getTotalSize() }}>
       {virtualizer.getVirtualItems().map((row, i) => {
         const firstIndex = row.index * gridSize;
-        const rowTracks = tracks.slice(firstIndex, firstIndex + gridSize);
+        const rowResults = results.slice(firstIndex, firstIndex + gridSize);
 
         return (
           <div
@@ -56,11 +82,11 @@ const Curation = ({ gridSize, scrollRef }: Props) => {
             style={{ transform: `translateY(${row.start}px)` }}
           >
             <Grid gridSize={gridSize}>
-              {rowTracks.map(({ id, metadata, coverUrl }, j) => (
+              {rowResults.map(({ track: { id, metadata, coverUrl }, index }) => (
                 <AudioCard
                   key={id}
-                  cueIndex={firstIndex + j}
-                  isCurrent={nowIndex === firstIndex + j}
+                  cueIndex={index}
+                  isCurrent={nowIndex === index}
                   onPlay={play}
                   onStop={stop}
                   metadata={metadata.common}
@@ -77,6 +103,11 @@ const Curation = ({ gridSize, scrollRef }: Props) => {
 };
 
 const styles = {
+  empty: css.raw({
+    paddingBlock: 'inset.lg',
+    textAlign: 'center',
+    color: 'app.label',
+  }),
   list: css({
     position: 'relative',
   }),

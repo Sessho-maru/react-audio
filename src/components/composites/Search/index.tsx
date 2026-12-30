@@ -3,8 +3,7 @@ import { css } from '@styled-system/css';
 import Flex from '@/components/parts/Flex';
 import Stack from '@/components/parts/Stack';
 import Text from '@/components/parts/Text';
-
-export type SearchField = 'title' | 'artist' | 'remixArtist' | 'album';
+import type { SearchField } from '@/hooks/useTrackSearch';
 
 const FIELD_OPTIONS: { field: SearchField; label: string }[] = [
   { field: 'title', label: 'Title' },
