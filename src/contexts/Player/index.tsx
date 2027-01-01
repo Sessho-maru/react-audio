@@ -1,6 +1,8 @@
-import { useCallback, useEffect, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useEffectEvent, useState, type ReactNode } from 'react';
 import { PlayerContext } from './context';
 import { useMusicLibrary } from '@/hooks/useMusicLibrary';
+
+const RESTART_THRESHOLD_SECONDS = 1;
 
 export const PlayerProvider = ({ children }: { children: ReactNode }) => {
   const [nowIndex, setNowIndex] = useState<number>(-1);
@@ -20,52 +22,114 @@ export const PlayerProvider = ({ children }: { children: ReactNode }) => {
 
   const nowTrack = tracks[nowIndex] ?? null;
 
+  const onEnded = useEffectEvent(() => fwd());
+
+  const onKeyDown = useEffectEvent((event: KeyboardEvent) => {
+    if (!event.altKey || event.repeat) return;
+    
+    switch(event.code) {
+      case "Period": {
+        event.preventDefault();
+        fwd();
+        break;
+      }
+      case "Comma" : {
+        event.preventDefault();                
+        prev();
+        break;
+      }
+    }
+  });
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => onKeyDown(event);
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
   useEffect(() => {
     nowAudioRef.current.loop = isRepeat;
   }, [isRepeat]);
 
   useEffect(() => {
     if (isNowPlaying) {
-      forward(nowIndex);
+      nowAudioRef.current.src = URL.createObjectURL(tracks[nowIndex].file);
+      nowAudioRef.current.play();
     }
   }, [nowIndex]);
 
   useEffect(() => {
     const audio = nowAudioRef.current;
-
-    const handleEnded = () => {
-      if (queue.length > 0) {
-        const [next, ...rest] = queue;
-
-        setQueue(rest);
-
-        if (next === nowIndex) {
-          audio.currentTime = 0;
-          audio.play();
-        } else {
-          setNowIndex(next);
-        }
-        return;
-      }
-
-      const next = nowIndex + 1;
-
-      if (next > tracks.length - 1) {
-        stop();
-        return;
-      }
-
-      setNowIndex(next);
-    };
+    const handleEnded = () => onEnded();
 
     audio.addEventListener('ended', handleEnded);
     return () => audio.removeEventListener('ended', handleEnded);
-  }, [nowIndex, tracks.length, queue]);
+  }, [nowAudioRef]);
 
-  const forward = (now: number) => {
-    nowAudioRef.current.src = URL.createObjectURL(tracks[now].file);
+  const loopOnce = () => {
+    nowAudioRef.current.currentTime = 0;
     nowAudioRef.current.play();
   };
+
+  const fwd = () => {
+    if (nowIndex < 0) return;
+    setIsNowPlaying(true);
+
+    if (queue.length > 0) {
+      const [next, ...rest] = queue;
+      setQueue(rest);
+
+      if (next === nowIndex) {
+        loopOnce();
+      } else {
+        setNowIndex(next);
+      }
+      return;
+    }
+
+    const next = nowIndex + 1;
+
+    if (next > tracks.length - 1) {
+      stop();
+      return;
+    }
+
+    setNowIndex(next);
+  };
+
+  const prev = () => {
+    if (nowIndex < 0) return;
+    setIsNowPlaying(true);
+
+    if (nowIndex === 0 || nowAudioRef.current.currentTime > RESTART_THRESHOLD_SECONDS) {
+      loopOnce();
+      return;
+    }
+
+    setNowIndex(nowIndex - 1);
+  };
+
+  const play = useCallback((cardIndex: number) => {
+    setIsNowPlaying(true);
+    setNowIndex(cardIndex);
+  }, []);
+
+  const stop = useCallback(() => {
+    nowAudioRef.current.pause();
+    nowAudioRef.current.removeAttribute('src');
+    nowAudioRef.current.load();
+    setIsNowPlaying(false);
+    setNowIndex(-1);
+  }, [nowAudioRef]);
+
+  const toggleQueue = useCallback((cardIndex: number) => {
+    setQueue((queue) =>
+      queue.includes(cardIndex)
+        ? queue.filter((index) => index !== cardIndex)
+        : [...queue, cardIndex],
+    );
+  }, []);
 
   const togglePlayback = () => {
     if (!nowAudioRef.current) {
@@ -88,28 +152,6 @@ export const PlayerProvider = ({ children }: { children: ReactNode }) => {
     }
   };
 
-  const toggleQueue = useCallback((cardIndex: number) => {
-    setQueue((queue) =>
-      queue.includes(cardIndex)
-        ? queue.filter((index) => index !== cardIndex)
-        : [...queue, cardIndex],
-    );
-  }, []);
-
-  const play = useCallback((cardIndex: number) => {
-    setIsNowPlaying(true);
-    setNowIndex(cardIndex);
-    setQueue((queue) => queue.filter((index) => index !== cardIndex));
-  }, []);
-
-  const stop = useCallback(() => {
-    nowAudioRef.current.pause();
-    nowAudioRef.current.removeAttribute('src');
-    nowAudioRef.current.load();
-    setIsNowPlaying(false);
-    setNowIndex(-1);
-  }, [nowAudioRef]);
-
   return (
     <PlayerContext
       value={{
@@ -127,7 +169,10 @@ export const PlayerProvider = ({ children }: { children: ReactNode }) => {
         stop,
         toggleQueue,
         add,
-        reset: () => { setQueue([]); reset(); },
+        reset: () => {
+          setQueue([]);
+          reset();
+        },
       }}
     >
       {children}
