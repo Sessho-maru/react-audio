@@ -1,6 +1,6 @@
-import { useEffect, useLayoutEffect, useRef, type Ref } from 'react';
+import { useEffect, useRef, type Ref } from 'react';
 import { css } from '@styled-system/css';
-import { Route, Routes, useLocation } from 'react-router';
+import { Route, Routes } from 'react-router';
 import AudioDetail from '@/components/blocks/AudioDetail';
 import Curation, { type CurationHandle, type CurationSnapshot } from '@/components/blocks/Curation';
 import MusicLibraryButton from '@/components/composites/MusicLibraryButton';
@@ -19,7 +19,6 @@ const Contents = ({ curationRef, gridSize, searchKeyword, searchFields }: Props)
   const scrollRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const curationSnapshotRef = useRef<CurationSnapshot>({ scrollTop: 0, rowHeight: null });
-  const { pathname } = useLocation();
 
   const SCROLL_SPEED_DIVISOR = 3;
 
