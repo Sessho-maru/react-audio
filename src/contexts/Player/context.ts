@@ -14,12 +14,14 @@ export type PlayerContextValue = {
   isRepeat: boolean;
   tracks: Track[];
   nowTrack: Track | null;
+  queue: number[];
   isLibraryLoading: boolean;
   updateIsNowPlaying: (boolean: boolean) => void;
   updateIsRepeat: (boolean: boolean) => void;
   togglePlayback: () => void;
   play: (cardIndex: number) => void;
   stop: () => void;
+  toggleQueue: (cardIndex: number) => void;
   add: () => void;
   reset: () => void;
 };

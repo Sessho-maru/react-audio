@@ -45,7 +45,7 @@ const Curation = ({
   searchKeyword,
   searchFields,
 }: Props) => {
-  const { tracks, nowIndex, play, stop } = usePlayer();
+  const { tracks, nowIndex, queue, play, stop, toggleQueue } = usePlayer();
 
   const deferredSearchKeyword = useDeferredValue(searchKeyword);
   const results = useTrackSearch(tracks, deferredSearchKeyword, searchFields);
@@ -147,6 +147,8 @@ const Curation = ({
                   isCurrent={nowIndex === index}
                   onPlay={play}
                   onStop={stop}
+                  queuePosition={queue.indexOf(index)}
+                  onToggleQueue={toggleQueue}
                   metadata={metadata.common}
                   coverUrl={coverUrl}
                   gridSize={gridSize}

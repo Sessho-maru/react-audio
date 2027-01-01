@@ -8,6 +8,7 @@ import AlbumTitle from './AlbumTitle';
 import { memo } from 'react';
 import { Link } from 'react-router';
 import Flex from '@/components/parts/Flex';
+import { useAltHeld } from '@/hooks/useAltHeld';
 // import HotCueButtons from '@/components/composites/HotCueButtons';
 
 type Props = {
@@ -15,6 +16,8 @@ type Props = {
   cueIndex: number;
   onPlay: (cardIndex: number) => void;
   onStop: () => void;
+  queuePosition: number;
+  onToggleQueue: (cardIndex: number) => void;
   metadata: ICommonTagsResult;
   coverUrl: string | null;
   gridSize: GridSize;
@@ -27,11 +30,37 @@ const AudioCard = ({
   coverUrl,
   onPlay,
   onStop,
+  queuePosition,
+  onToggleQueue,
   gridSize,
 }: Props) => {
   const title = metadata.title?.trim() || 'Untitled';
 
   const isCompact = gridSize === 6;
+
+  const isAltHeld = useAltHeld();
+  const isQueued = queuePosition >= 0;
+  const queueNumber = queuePosition + 1;
+
+  const label = isAltHeld
+    ? isQueued
+      ? String(queueNumber)
+      : 'ENQUEUE'
+    : isCurrent
+      ? 'STOP'
+      : 'PLAY';
+
+  const handleClick = () => {
+    if (isAltHeld) {
+      onToggleQueue(cueIndex);
+    } else if (isCurrent) {
+      onStop();
+    } else {
+      onPlay(cueIndex);
+    }
+  };
+
+  const removeHint = isAltHeld && isQueued ? 'Remove from queue' : undefined;
 
   return (
     <article className={styles.root}>
@@ -49,9 +78,11 @@ const AudioCard = ({
             priority='ghost'
             size='md'
             css={styles.button}
-            onClick={() => (isCurrent ? onStop() : onPlay(cueIndex))}
+            onClick={handleClick}
+            title={removeHint}
+            aria-label={removeHint}
           >
-            <Text bold>{isCurrent ? 'STOP' : 'PLAY'}</Text>
+            <Text bold>{label}</Text>
           </Button>
           {/* {!isCompact && <HotCueButtons />} */}
         </Flex>
