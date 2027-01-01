@@ -68,10 +68,10 @@ const styles = {
       backgroundColor: 'app.accent',
     },
     _pressed: {
-      backgroundColor: 'app.accent/30',
+      backgroundColor: 'darkIndigo/30',
       cursor: 'default',
       _hover: {
-        backgroundColor: 'app.accent/30',
+        backgroundColor: 'darkIndigo/30',
       },
     },
   }),

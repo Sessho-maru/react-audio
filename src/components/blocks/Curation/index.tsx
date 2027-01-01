@@ -1,7 +1,6 @@
 import {
   useCallback,
   useDeferredValue,
-  useEffect,
   useImperativeHandle,
   useLayoutEffect,
   useRef,
@@ -62,8 +61,8 @@ const Curation = ({
     count: rowCount,
     getScrollElement: () => scrollRef.current,
     estimateSize: () => rowHeight,
-    overscan: OVERSCAN_ROWS,
     initialOffset: () => snapshotRef.current.scrollTop,
+    overscan: OVERSCAN_ROWS,
   });
 
   useLayoutEffect(() => {
