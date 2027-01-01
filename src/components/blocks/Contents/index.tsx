@@ -8,6 +8,8 @@ import DotScrollbar from '@/components/parts/DotScrollbar';
 import type { GridSize } from '@/components/parts/Grid';
 import type { SearchField } from '@/hooks/useTrackSearch';
 
+const SCROLL_SPEED_DIVISOR = 3;
+
 type Props = {
   curationRef: Ref<CurationHandle>;
   gridSize: GridSize;
@@ -19,8 +21,6 @@ const Contents = ({ curationRef, gridSize, searchKeyword, searchFields }: Props)
   const scrollRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const curationSnapshotRef = useRef<CurationSnapshot>({ scrollTop: 0, rowHeight: null });
-
-  const SCROLL_SPEED_DIVISOR = 3;
 
   useEffect(() => {
     const scrollElement = scrollRef.current;
